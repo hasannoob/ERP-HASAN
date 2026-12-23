@@ -27,17 +27,9 @@
       </div>
       <div id="login-err" class="hidden bg-red-500/15 border border-red-500/30 text-red-400 text-xs p-3 rounded-xl mb-4"></div>
       <form id="login-form" class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1">Gmail / Email</label>
-          <input type="email" id="login-email" required placeholder="user@gmail.com" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 outline-none rounded-xl px-4 py-3 text-sm text-white" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-1">Password</label>
-          <input type="password" id="login-pass" required placeholder="******" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 outline-none rounded-xl px-4 py-3 text-sm text-white" />
-        </div>
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 py-3 rounded-xl font-bold text-white transition">
-          <i class="fa-solid fa-right-to-bracket mr-2"></i>Login to User Panel
-        </button>
+        <div><label class="block text-xs font-semibold text-slate-400 mb-1">Gmail / Email</label><input type="email" id="login-email" required placeholder="user@gmail.com" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 outline-none rounded-xl px-4 py-3 text-sm text-white" /></div>
+        <div><label class="block text-xs font-semibold text-slate-400 mb-1">Password</label><input type="password" id="login-pass" required placeholder="******" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 outline-none rounded-xl px-4 py-3 text-sm text-white" /></div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 py-3 rounded-xl font-bold text-white transition"><i class="fa-solid fa-right-to-bracket mr-2"></i>Login to User Panel</button>
       </form>
     </div>
   </div>
@@ -59,10 +51,10 @@
     </header>
 
     <div class="flex flex-1">
-      <!-- Sidebar -->
       <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 w-64 bg-slate-900 border-r border-slate-800 p-4 space-y-1.5 z-40 transform -translate-x-full lg:translate-x-0 transition-transform overflow-y-auto">
-        <div class="text-[10px] font-bold uppercase text-slate-500 px-3 pt-1 pb-1">Reports</div>
+        <div class="text-[10px] font-bold uppercase text-slate-500 px-3 pt-1 pb-1">Analytics & Stock</div>
         <button data-perm="dashboard" onclick="switchTab('tab-dashboard', this)" class="tab-btn w-full text-left bg-emerald-600 text-white px-3.5 py-2.5 rounded-xl font-semibold flex items-center gap-2.5"><i class="fa-solid fa-gauge w-4"></i> Dashboard</button>
+        <button data-perm="sfgPacking" onclick="switchTab('tab-sfg-stock', this)" class="tab-btn w-full text-left text-slate-300 hover:bg-slate-800 px-3.5 py-2.5 rounded-xl font-semibold flex items-center gap-2.5"><i class="fa-solid fa-cubes w-4"></i> SFG Stock Sheet</button>
         <button data-perm="masterReport" onclick="switchTab('tab-master-report', this)" class="tab-btn w-full text-left text-slate-300 hover:bg-slate-800 px-3.5 py-2.5 rounded-xl font-semibold flex items-center gap-2.5"><i class="fa-solid fa-table w-4"></i> Master Report</button>
         <button data-perm="history" onclick="switchTab('tab-history', this)" class="tab-btn w-full text-left text-slate-300 hover:bg-slate-800 px-3.5 py-2.5 rounded-xl font-semibold flex items-center gap-2.5"><i class="fa-solid fa-clock-rotate-left w-4"></i> Entry History</button>
 
@@ -75,49 +67,120 @@
         <button data-perm="serviceSend" onclick="switchTab('tab-service', this)" class="tab-btn w-full text-left text-slate-300 hover:bg-slate-800 px-3.5 py-2.5 rounded-xl font-semibold flex items-center gap-2.5"><i class="fa-solid fa-wrench w-4"></i> Service Send (BOM)</button>
       </aside>
 
-      <!-- Workspace -->
       <main class="flex-1 p-5 overflow-x-hidden space-y-5">
         <div id="toast-msg" class="hidden px-4 py-3 rounded-xl font-semibold text-xs border"></div>
-        <div id="no-perm-msg" class="hidden bg-amber-500/10 border border-amber-500/30 text-amber-300 p-6 rounded-2xl text-center">
-          আপনাকে এখনো কোনো সেকশনের Access দেওয়া হয়নি। অনুগ্রহ করে Admin-এর সাথে যোগাযোগ করুন।
-        </div>
+        <div id="no-perm-msg" class="hidden bg-amber-500/10 border border-amber-500/30 text-amber-300 p-6 rounded-2xl text-center">আপনাকে এখনো কোনো সেকশনের Access দেওয়া হয়নি।</div>
 
-        <!-- 1. DASHBOARD -->
+        <!-- 1. PROFESSIONAL DASHBOARD -->
         <section id="tab-dashboard" class="tab-view space-y-5">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><div class="text-xs text-slate-400">In-Hand Good BOM</div><div id="st-good" class="text-2xl font-black text-blue-400 mt-1">0</div></div>
-            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><div class="text-xs text-slate-400">In-Hand Faulty BOM</div><div id="st-faulty" class="text-2xl font-black text-amber-400 mt-1">0</div></div>
-            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><div class="text-xs text-slate-400">Total Wastage BOM</div><div id="st-wastage" class="text-2xl font-black text-red-400 mt-1">0</div></div>
-            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><div class="text-xs text-slate-400">In-Hand SFG (Ready)</div><div id="st-sfg" class="text-2xl font-black text-emerald-400 mt-1">0</div></div>
+          <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/50 border border-slate-800 rounded-2xl p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <h2 class="text-lg font-black text-white">Factory Live Overview</h2>
+              <p class="text-xs text-slate-400">স্বাগতম! আপনার স্টক, প্রোডাকশন WIP, SFG এবং প্যাকিংয়ের লাইভ সারসংক্ষেপ।</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="goTab('tab-receive')" class="bg-blue-600/20 hover:bg-blue-600/40 text-blue-300 border border-blue-500/30 px-3 py-1.5 rounded-xl text-xs font-bold">+ BOM Receive</button>
+              <button onclick="goTab('tab-dispatch')" class="bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 px-3 py-1.5 rounded-xl text-xs font-bold">+ Prod Dispatch</button>
+              <button onclick="goTab('tab-sfg-stock')" class="bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-xs font-bold">SFG Stock</button>
+              <button onclick="goTab('tab-master-report')" class="bg-amber-600/20 hover:bg-amber-600/40 text-amber-300 border border-amber-500/30 px-3 py-1.5 rounded-xl text-xs font-bold">Master Report</button>
+            </div>
           </div>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-center justify-between">
+              <div><div class="text-[11px] text-slate-400">Good BOM Stock</div><div id="st-good" class="text-2xl font-black text-blue-400 mt-1">0</div></div>
+              <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center"><i class="fa-solid fa-boxes-stacked"></i></div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-center justify-between">
+              <div><div class="text-[11px] text-slate-400">Faulty BOM Stock</div><div id="st-faulty" class="text-2xl font-black text-amber-400 mt-1">0</div></div>
+              <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-center justify-between">
+              <div><div class="text-[11px] text-slate-400">Total Wastage BOM</div><div id="st-wastage" class="text-2xl font-black text-red-400 mt-1">0</div></div>
+              <div class="w-10 h-10 rounded-xl bg-red-500/15 text-red-400 flex items-center justify-center"><i class="fa-solid fa-trash-can"></i></div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-center justify-between">
+              <div><div class="text-[11px] text-slate-400">Service Sent BOM</div><div id="st-service" class="text-2xl font-black text-purple-400 mt-1">0</div></div>
+              <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center"><i class="fa-solid fa-wrench"></i></div>
+            </div>
+            <div class="bg-slate-900 border border-emerald-500/30 p-4 rounded-2xl flex items-center justify-between">
+              <div><div class="text-[11px] text-slate-400">In-Hand SFG (Ready)</div><div id="st-sfg" class="text-2xl font-black text-emerald-400 mt-1">0</div></div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-mobile-screen"></i></div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-center justify-between">
+              <div><div class="text-[11px] text-slate-400">Production WIP</div><div id="st-wip" class="text-2xl font-black text-cyan-400 mt-1">0</div></div>
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center"><i class="fa-solid fa-gears"></i></div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-center justify-between">
+              <div><div class="text-[11px] text-slate-400">Sent to Packing</div><div id="st-pack" class="text-2xl font-black text-indigo-400 mt-1">0</div></div>
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center"><i class="fa-solid fa-box-archive"></i></div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-center justify-between">
+              <div><div class="text-[11px] text-slate-400">Low Stock Alerts</div><div id="st-lowcnt" class="text-2xl font-black text-rose-400 mt-1">0</div></div>
+              <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center"><i class="fa-solid fa-bell"></i></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-              <h3 class="font-bold text-amber-400 mb-3">Low Stock BOM Alert</h3>
+              <h3 class="font-bold text-rose-400 mb-3"><i class="fa-solid fa-bell mr-1.5"></i>Low Stock BOM Alert</h3>
               <div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="text-slate-400 border-b border-slate-800"><tr><th class="py-2">Code</th><th>Name</th><th>Good</th><th>Min</th></tr></thead><tbody id="dash-low-tbody" class="divide-y divide-slate-800/60"></tbody></table></div>
             </div>
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-              <h3 class="font-bold text-emerald-400 mb-3">Active Batches (SFG & WIP)</h3>
-              <div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="text-slate-400 border-b border-slate-800"><tr><th class="py-2">Model - Color</th><th>Batch</th><th>Disp</th><th>SFG</th><th>Pack</th><th>In-Hand</th></tr></thead><tbody id="dash-batch-tbody" class="divide-y divide-slate-800/60"></tbody></table></div>
+              <h3 class="font-bold text-emerald-400 mb-3"><i class="fa-solid fa-layer-group mr-1.5"></i>Active Batches (SFG & WIP)</h3>
+              <div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="text-slate-400 border-b border-slate-800"><tr><th class="py-2">Model - Color</th><th>Batch</th><th>WIP</th><th>SFG Hand</th></tr></thead><tbody id="dash-batch-tbody" class="divide-y divide-slate-800/60"></tbody></table></div>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+              <h3 class="font-bold text-sky-400 mb-3"><i class="fa-solid fa-clock-rotate-left mr-1.5"></i>Recent Activity</h3>
+              <div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="text-slate-400 border-b border-slate-800"><tr><th class="py-2">Date</th><th>Action</th><th>Qty</th></tr></thead><tbody id="dash-recent-tbody" class="divide-y divide-slate-800/60"></tbody></table></div>
             </div>
           </div>
         </section>
 
-        <!-- 2. MASTER REPORT -->
-        <section id="tab-master-report" class="tab-view hidden space-y-5">
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 grid grid-cols-2 md:grid-cols-6 gap-3 items-end">
-            <div><label class="text-[11px] text-slate-400 block mb-1">From Date</label><input type="date" id="mr-from" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs" /></div>
-            <div><label class="text-[11px] text-slate-400 block mb-1">To Date</label><input type="date" id="mr-to" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs" /></div>
-            <div><label class="text-[11px] text-slate-400 block mb-1">Model</label><select id="mr-model" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs"><option value="">All Models</option></select></div>
-            <div><label class="text-[11px] text-slate-400 block mb-1">Batch Search</label><input type="text" id="mr-batch" placeholder="Batch No..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs" /></div>
-            <div><label class="text-[11px] text-slate-400 block mb-1">BOM Search</label><input type="text" id="mr-bom" placeholder="BOM..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs" /></div>
-            <div class="flex gap-2">
-              <button onclick="renderMasterReport()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 py-1.5 rounded-lg text-xs font-bold">Filter</button>
-              <button onclick="exportMasterExcel()" class="bg-blue-600 hover:bg-blue-700 px-3 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-file-excel"></i></button>
+        <!-- 2. DEDICATED SFG STOCK SHEET (MODEL -> COLOR-WISE SHEET) -->
+        <section id="tab-sfg-stock" class="tab-view hidden space-y-5">
+          <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+            <div><label class="text-xs text-slate-400 block mb-1">Select Model</label><select id="sfgs-model" onchange="onSfgStockModelChange()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select></div>
+            <div><label class="text-xs text-slate-400 block mb-1">Batch Filter (Optional)</label><select id="sfgs-batch" onchange="renderSfgStockSheet()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"><option value="">All Batches</option></select></div>
+            <div class="flex items-center gap-4 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2">
+              <div><div class="text-[10px] text-slate-400">Total In-Hand SFG</div><div id="sfgs-total-hand" class="text-lg font-black text-emerald-400">0</div></div>
+              <div><div class="text-[10px] text-slate-400">Total Packing Sent</div><div id="sfgs-total-pack" class="text-lg font-black text-blue-400">0</div></div>
             </div>
+            <button onclick="exportSfgSheetExcel()" class="bg-emerald-600 hover:bg-emerald-700 py-2.5 rounded-xl font-bold text-xs"><i class="fa-solid fa-file-excel mr-1"></i> Export SFG Sheet</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-4 overflow-x-auto">
+              <h3 class="font-bold text-emerald-400 mb-3">Color-wise SFG Stock Summary</h3>
+              <table id="sfgs-color-table" class="w-full text-left text-xs">
+                <thead class="bg-slate-950 text-slate-400 border-b border-slate-800"><tr><th class="p-2.5">Model</th><th class="p-2.5">Color</th><th class="p-2.5">SFG Made</th><th class="p-2.5">Packing</th><th class="p-2.5 text-emerald-400">In-Hand SFG</th></tr></thead>
+                <tbody id="sfgs-color-tbody" class="divide-y divide-slate-800/60"></tbody>
+              </table>
+            </div>
+            <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-4 overflow-x-auto">
+              <h3 class="font-bold text-blue-400 mb-3">Batch + Color Detailed SFG Sheet</h3>
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-950 text-slate-400 border-b border-slate-800"><tr><th class="p-2.5">Model</th><th class="p-2.5">Batch No</th><th class="p-2.5">Color</th><th class="p-2.5">Prod Disp</th><th class="p-2.5">SFG Made</th><th class="p-2.5">Packing</th><th class="p-2.5 text-emerald-400">In-Hand SFG</th></tr></thead>
+                <tbody id="sfgs-detail-tbody" class="divide-y divide-slate-800/60"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. MASTER REPORT (AUTO MODEL + BATCH + COLOR DROPDOWNS) -->
+        <section id="tab-master-report" class="tab-view hidden space-y-5">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 grid grid-cols-2 md:grid-cols-7 gap-2.5 items-end">
+            <div><label class="text-[11px] text-slate-400 block mb-1">From Date</label><input type="date" id="mr-from" onchange="renderMasterReport()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs" /></div>
+            <div><label class="text-[11px] text-slate-400 block mb-1">To Date</label><input type="date" id="mr-to" onchange="renderMasterReport()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs" /></div>
+            <div><label class="text-[11px] text-slate-400 block mb-1">Model</label><select id="mr-model" onchange="onMrModelChange()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs"><option value="">All Models</option></select></div>
+            <div><label class="text-[11px] text-slate-400 block mb-1">Batch No</label><select id="mr-batch" onchange="onMrBatchChange()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs"><option value="">All Batches</option></select></div>
+            <div><label class="text-[11px] text-slate-400 block mb-1">Color</label><select id="mr-color" onchange="renderMasterReport()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs"><option value="">All Colors</option></select></div>
+            <div><label class="text-[11px] text-slate-400 block mb-1">BOM Search</label><input type="text" id="mr-bom" oninput="renderMasterReport()" placeholder="BOM..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs" /></div>
+            <button onclick="exportMasterExcel()" class="bg-blue-600 hover:bg-blue-700 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-file-excel mr-1"></i>Export</button>
           </div>
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 overflow-x-auto">
             <h3 class="font-bold text-blue-400 mb-3">Model & Batch Summary</h3>
-            <table class="w-full text-left text-xs"><thead class="bg-slate-950 text-slate-400 border-b border-slate-800"><tr><th class="p-2">Model</th><th class="p-2">Color</th><th class="p-2">Batch</th><th class="p-2">Prod Disp</th><th class="p-2">SFG Made</th><th class="p-2">WIP</th><th class="p-2">Packing Sent</th><th class="p-2">In-Hand SFG</th></tr></thead><tbody id="mr-batch-tbody" class="divide-y divide-slate-800/60"></tbody></table>
+            <table class="w-full text-left text-xs"><thead class="bg-slate-950 text-slate-400 border-b border-slate-800"><tr><th class="p-2">Model</th><th class="p-2">Batch</th><th class="p-2">Color</th><th class="p-2">Prod Disp</th><th class="p-2">SFG Made</th><th class="p-2">WIP</th><th class="p-2">Packing Sent</th><th class="p-2">In-Hand SFG</th></tr></thead><tbody id="mr-batch-tbody" class="divide-y divide-slate-800/60"></tbody></table>
           </div>
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 overflow-x-auto">
             <h3 class="font-bold mb-3">Master BOM Report (কার কাছে কত পিস পাবো ও স্টক)</h3>
@@ -135,13 +198,13 @@
           </div>
         </section>
 
-        <!-- 3. ENTRY HISTORY -->
+        <!-- 4. ENTRY HISTORY -->
         <section id="tab-history" class="tab-view hidden space-y-4">
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 grid grid-cols-2 md:grid-cols-5 gap-3 items-end">
-            <div><label class="text-[11px] text-slate-400 block mb-1">From</label><input type="date" id="tx-from" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs" /></div>
-            <div><label class="text-[11px] text-slate-400 block mb-1">To</label><input type="date" id="tx-to" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs" /></div>
-            <div><label class="text-[11px] text-slate-400 block mb-1">Model</label><select id="tx-model" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs"><option value="">All</option></select></div>
-            <div><label class="text-[11px] text-slate-400 block mb-1">Search</label><input type="text" id="tx-search" placeholder="Batch / BOM..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs" /></div>
+            <div><label class="text-[11px] text-slate-400 block mb-1">From</label><input type="date" id="tx-from" onchange="renderHistoryTable()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs" /></div>
+            <div><label class="text-[11px] text-slate-400 block mb-1">To</label><input type="date" id="tx-to" onchange="renderHistoryTable()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs" /></div>
+            <div><label class="text-[11px] text-slate-400 block mb-1">Model</label><select id="tx-model" onchange="renderHistoryTable()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs"><option value="">All</option></select></div>
+            <div><label class="text-[11px] text-slate-400 block mb-1">Search</label><input type="text" id="tx-search" oninput="renderHistoryTable()" placeholder="Batch / BOM..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs" /></div>
             <button onclick="renderHistoryTable()" class="bg-emerald-600 hover:bg-emerald-700 py-1.5 rounded-lg text-xs font-bold">Filter</button>
           </div>
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 overflow-x-auto">
@@ -152,13 +215,15 @@
           </div>
         </section>
 
-        <!-- 4. BOM RECEIVE (AUTO BY MODEL+COLOR+QTY + SINGLE + BULK + FAULTY/WASTAGE) -->
+        <!-- 5. BOM RECEIVE & STORE FAULTY/WASTAGE -->
         <section id="tab-receive" class="tab-view hidden space-y-5">
-          <!-- AUTO MODEL-COLOR BOM RECEIVE -->
           <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-5 space-y-4">
-            <div>
-              <h3 class="font-bold text-emerald-400 text-base"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Auto BOM Receive (Model + Color + Qty অনুযায়ী)</h3>
-              <p class="text-xs text-slate-400">Model, Color ও Phone Qty (যেমন ৫০০) লিখলে অটো সব BOM চলে আসবে—যেকোনো BOM-এর Qty কম/বেশি হলে সরাসরি এডিট করে একসাথে রিসিভ করুন।</p>
+            <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+              <div>
+                <h3 class="font-bold text-emerald-400 text-base"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Auto BOM Receive (Model + Color + Qty)</h3>
+                <p class="text-xs text-slate-400">Model, Color ও Phone Qty লিখলে অটো BOM আসবে—যেকোনো BOM Qty এডিট করে একসাথে রিসিভ করুন।</p>
+              </div>
+              <input type="text" id="arcv-bom-filter" oninput="filterAutoRcvRows()" placeholder="🔍 Search BOM in list..." class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs w-full sm:w-56" />
             </div>
             <div class="grid grid-cols-2 md:grid-cols-5 gap-3 items-end">
               <div><label class="text-xs text-slate-400 block mb-1">Date</label><input type="date" id="arcv-date" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
@@ -167,21 +232,15 @@
               <div><label class="text-xs text-slate-400 block mb-1">Batch / Challan No</label><input type="text" id="arcv-batch" placeholder="BATCH-001" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
               <div><label class="text-xs text-slate-400 block mb-1">Phone Qty (e.g. 500)</label><input type="number" id="arcv-qty" oninput="renderAutoRcvTable()" min="1" placeholder="500" class="w-full bg-slate-950 border border-emerald-600/50 rounded-lg px-3 py-2 text-xs font-bold text-emerald-300" /></div>
             </div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto max-h-80 overflow-y-auto">
               <table class="w-full text-left text-xs">
-                <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
-                  <tr><th class="p-2">BOM Code</th><th class="p-2">BOM Name</th><th class="p-2">Usage / Phone</th><th class="p-2">Current Good Stock</th><th class="p-2 w-40">Receive Qty (Editable)</th></tr>
-                </thead>
-                <tbody id="arcv-tbody" class="divide-y divide-slate-800/60">
-                  <tr><td colspan="5" class="p-3 text-center text-slate-500">Model, Color ও Phone Qty দিলে অটো BOM তালিকা আসবে</td></tr>
-                </tbody>
+                <thead class="bg-slate-950 text-slate-400 border-b border-slate-800 sticky top-0"><tr><th class="p-2">Code</th><th class="p-2">BOM Name</th><th class="p-2">Usage</th><th class="p-2">Good Stock</th><th class="p-2 w-40">Receive Qty (Editable)</th></tr></thead>
+                <tbody id="arcv-tbody" class="divide-y divide-slate-800/60"><tr><td colspan="5" class="p-3 text-center text-slate-500">Model, Color ও Phone Qty দিন</td></tr></tbody>
               </table>
             </div>
             <div class="flex flex-col sm:flex-row gap-3 items-center justify-between">
               <input type="text" id="arcv-note" placeholder="Optional Note..." class="w-full sm:w-1/2 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" />
-              <button type="button" onclick="submitAutoReceive()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 px-6 py-2.5 rounded-xl font-bold text-xs">
-                <i class="fa-solid fa-check-double mr-1"></i> Confirm & Receive All BOMs
-              </button>
+              <button type="button" onclick="submitAutoReceive()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 px-6 py-2.5 rounded-xl font-bold text-xs">Confirm & Receive All BOMs</button>
             </div>
           </div>
 
@@ -190,30 +249,33 @@
               <h3 class="font-bold text-blue-400 mb-3">Single BOM Receive</h3>
               <form id="rcv-form" class="space-y-2.5">
                 <div><label class="text-xs text-slate-400 block mb-1">Date</label><input type="date" id="rcv-date" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
-                <div><label class="text-xs text-slate-400 block mb-1">BOM Item</label><select id="rcv-bom" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select></div>
+                <div>
+                  <label class="text-xs text-slate-400 block mb-1">Search & Select BOM</label>
+                  <input type="text" id="rcv-bom-search" placeholder="🔍 Search BOM code/name..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs mb-1.5" />
+                  <select id="rcv-bom" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select>
+                </div>
                 <div><label class="text-xs text-slate-400 block mb-1">Qty</label><input type="number" id="rcv-qty" min="1" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
                 <div><label class="text-xs text-slate-400 block mb-1">Note</label><input type="text" id="rcv-note" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
                 <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 py-2 rounded-xl font-bold text-xs">Receive Single BOM</button>
               </form>
             </div>
-
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-2.5">
               <h3 class="font-bold text-emerald-400">Excel Bulk Receive</h3>
               <p class="text-xs text-slate-400">কলাম: <code class="text-amber-400">code, qty, note</code></p>
               <input type="date" id="brcv-date" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" />
               <input type="file" id="brcv-file" accept=".xlsx,.xls,.csv" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-xs" />
-              <div class="flex gap-2">
-                <button onclick="uploadBulkReceive()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 py-2 rounded-xl font-bold text-xs">Upload</button>
-                <button onclick="dlRcvTemplate()" class="bg-slate-800 px-3 py-2 rounded-xl text-xs font-bold">Template</button>
-              </div>
+              <div class="flex gap-2"><button onclick="uploadBulkReceive()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 py-2 rounded-xl font-bold text-xs">Upload</button><button onclick="dlRcvTemplate()" class="bg-slate-800 px-3 py-2 rounded-xl text-xs font-bold">Template</button></div>
             </div>
-
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
               <h3 class="font-bold text-amber-400 mb-3">Store Faulty / Wastage</h3>
               <form id="sfw-form" class="space-y-2.5">
                 <div><label class="text-xs text-slate-400 block mb-1">Date</label><input type="date" id="sfw-date" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
                 <div><label class="text-xs text-slate-400 block mb-1">Type</label><select id="sfw-type" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"><option value="STORE_FAULTY">Faulty Stock</option><option value="STORE_WASTAGE">Wastage Stock</option></select></div>
-                <div><label class="text-xs text-slate-400 block mb-1">BOM Item</label><select id="sfw-bom" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select></div>
+                <div>
+                  <label class="text-xs text-slate-400 block mb-1">Search & Select BOM</label>
+                  <input type="text" id="sfw-bom-search" placeholder="🔍 Search BOM..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs mb-1.5" />
+                  <select id="sfw-bom" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select>
+                </div>
                 <div><label class="text-xs text-slate-400 block mb-1">Qty</label><input type="number" id="sfw-qty" min="1" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
                 <div><label class="text-xs text-slate-400 block mb-1">Note</label><input type="text" id="sfw-note" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
                 <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 py-2 rounded-xl font-bold text-xs">Transfer</button>
@@ -222,7 +284,7 @@
           </div>
         </section>
 
-        <!-- 5. PRODUCTION DISPATCH -->
+        <!-- 6. PRODUCTION DISPATCH -->
         <section id="tab-dispatch" class="tab-view hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5">
             <h3 class="font-bold text-blue-400 mb-3">Production Material Dispatch</h3>
@@ -236,21 +298,28 @@
               <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 py-2.5 rounded-xl font-bold text-xs">Confirm Dispatch & Deduct BOM</button>
             </form>
           </div>
-          <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-4 overflow-x-auto">
-            <h3 class="font-bold mb-3">BOM Stock Check Preview</h3>
+          <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-4 overflow-x-auto space-y-3">
+            <div class="flex justify-between items-center gap-2">
+              <h3 class="font-bold">BOM Stock Check Preview</h3>
+              <input type="text" id="pd-bom-search" oninput="renderPdPreview()" placeholder="🔍 Search BOM..." class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1 text-xs w-48" />
+            </div>
             <table class="w-full text-left text-xs"><thead class="bg-slate-950 text-slate-400 border-b border-slate-800"><tr><th class="p-2">BOM</th><th class="p-2">Usage</th><th class="p-2">Need</th><th class="p-2">Good Stock</th><th class="p-2">Status</th></tr></thead><tbody id="pd-preview-tbody" class="divide-y divide-slate-800/60"></tbody></table>
           </div>
         </section>
 
-        <!-- 6. SFG & PACKING LINE -->
+        <!-- 7. SFG RECEIVE & PACKING LINE (MODEL -> BATCH -> COLOR) -->
         <section id="tab-sfg" class="tab-view hidden space-y-5">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
               <h3 class="font-bold text-emerald-400 mb-3">SFG Receive (From Production)</h3>
               <form id="sfg-form" class="space-y-3">
                 <div><label class="text-xs text-slate-400 block mb-1">Date</label><input type="date" id="sfg-date" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
-                <div><label class="text-xs text-slate-400 block mb-1">Batch</label><select id="sfg-batch" onchange="showSfgBatchInfo()" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select></div>
-                <div id="sfg-info" class="text-xs text-amber-400"></div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div><label class="text-xs text-slate-400 block mb-1">1. Model</label><select id="sfg-model" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+                  <div><label class="text-xs text-slate-400 block mb-1">2. Batch No</label><select id="sfg-batchno" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+                  <div><label class="text-xs text-slate-400 block mb-1">3. Color</label><select id="sfg-batch" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+                </div>
+                <div id="sfg-info" class="text-xs text-amber-400 font-semibold"></div>
                 <div><label class="text-xs text-slate-400 block mb-1">SFG Qty</label><input type="number" id="sfg-qty" min="1" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
                 <div><label class="text-xs text-slate-400 block mb-1">Note</label><input type="text" id="sfg-note" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
                 <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 py-2.5 rounded-xl font-bold text-xs">Receive SFG</button>
@@ -260,8 +329,12 @@
               <h3 class="font-bold text-blue-400 mb-3">Send SFG to Packing Line</h3>
               <form id="pk-form" class="space-y-3">
                 <div><label class="text-xs text-slate-400 block mb-1">Date</label><input type="date" id="pk-date" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
-                <div><label class="text-xs text-slate-400 block mb-1">Batch</label><select id="pk-batch" onchange="showPkBatchInfo()" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select></div>
-                <div id="pk-info" class="text-xs text-emerald-400"></div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div><label class="text-xs text-slate-400 block mb-1">1. Model</label><select id="pk-model" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+                  <div><label class="text-xs text-slate-400 block mb-1">2. Batch No</label><select id="pk-batchno" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+                  <div><label class="text-xs text-slate-400 block mb-1">3. Color</label><select id="pk-batch" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+                </div>
+                <div id="pk-info" class="text-xs text-emerald-400 font-semibold"></div>
                 <div><label class="text-xs text-slate-400 block mb-1">Send Qty</label><input type="number" id="pk-qty" min="1" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
                 <div><label class="text-xs text-slate-400 block mb-1">Line / Note</label><input type="text" id="pk-note" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
                 <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 py-2.5 rounded-xl font-bold text-xs">Send to Packing Line</button>
@@ -270,18 +343,26 @@
           </div>
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 overflow-x-auto">
             <h3 class="font-bold mb-3">In-Hand SFG Stock</h3>
-            <table class="w-full text-left text-xs"><thead class="bg-slate-950 text-slate-400 border-b border-slate-800"><tr><th class="p-2">Model</th><th class="p-2">Color</th><th class="p-2">Batch</th><th class="p-2">SFG Made</th><th class="p-2">Packing Sent</th><th class="p-2">In-Hand SFG</th></tr></thead><tbody id="sfg-table-tbody" class="divide-y divide-slate-800/60"></tbody></table>
+            <table class="w-full text-left text-xs"><thead class="bg-slate-950 text-slate-400 border-b border-slate-800"><tr><th class="p-2">Model</th><th class="p-2">Batch</th><th class="p-2">Color</th><th class="p-2">SFG Made</th><th class="p-2">Packing Sent</th><th class="p-2">In-Hand SFG</th></tr></thead><tbody id="sfg-table-tbody" class="divide-y divide-slate-800/60"></tbody></table>
           </div>
         </section>
 
-        <!-- 7. PRODUCTION RETURN -->
+        <!-- 8. PRODUCTION RETURN (MODEL -> BATCH -> COLOR + BOM SEARCH) -->
         <section id="tab-return" class="tab-view hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5">
             <h3 class="font-bold text-blue-400 mb-3">Production BOM Return</h3>
             <form id="pr-form" class="space-y-3">
               <div><label class="text-xs text-slate-400 block mb-1">Date</label><input type="date" id="pr-date" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
-              <div><label class="text-xs text-slate-400 block mb-1">Batch</label><select id="pr-batch" onchange="renderProdReturnDue()" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select></div>
-              <div><label class="text-xs text-slate-400 block mb-1">BOM Item</label><select id="pr-bom" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select></div>
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="text-xs text-slate-400 block mb-1">1. Model</label><select id="pr-model" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+                <div><label class="text-xs text-slate-400 block mb-1">2. Batch</label><select id="pr-batchno" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+                <div><label class="text-xs text-slate-400 block mb-1">3. Color</label><select id="pr-batch" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+              </div>
+              <div>
+                <label class="text-xs text-slate-400 block mb-1">4. Search & Select BOM</label>
+                <input type="text" id="pr-bom-search" placeholder="🔍 Search BOM..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs mb-1.5" />
+                <select id="pr-bom" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select>
+              </div>
               <div><label class="text-xs text-slate-400 block mb-1">Return Type</label><select id="pr-type" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"><option value="GOOD">Good Return</option><option value="FAULTY">Faulty Return</option><option value="WASTAGE">Wastage Return</option></select></div>
               <div><label class="text-xs text-slate-400 block mb-1">Qty</label><input type="number" id="pr-qty" min="1" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
               <div><label class="text-xs text-slate-400 block mb-1">Note</label><input type="text" id="pr-note" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
@@ -294,15 +375,23 @@
           </div>
         </section>
 
-        <!-- 8. REWORK (BOM) -->
+        <!-- 9. REWORK (MODEL -> BATCH -> COLOR + BOM SEARCH) -->
         <section id="tab-rework" class="tab-view hidden space-y-5">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
               <h3 class="font-bold text-blue-400 mb-3">Rework Material Issue (BOM)</h3>
               <form id="rwi-form" class="space-y-3">
                 <div><label class="text-xs text-slate-400 block mb-1">Date</label><input type="date" id="rwi-date" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
-                <div><label class="text-xs text-slate-400 block mb-1">Batch</label><select id="rwi-batch" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select></div>
-                <div><label class="text-xs text-slate-400 block mb-1">BOM Item</label><select id="rwi-bom" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select></div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div><label class="text-xs text-slate-400 block mb-1">1. Model</label><select id="rwi-model" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+                  <div><label class="text-xs text-slate-400 block mb-1">2. Batch</label><select id="rwi-batchno" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+                  <div><label class="text-xs text-slate-400 block mb-1">3. Color</label><select id="rwi-batch" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+                </div>
+                <div>
+                  <label class="text-xs text-slate-400 block mb-1">4. Search & Select BOM</label>
+                  <input type="text" id="rwi-bom-search" placeholder="🔍 Search BOM..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs mb-1.5" />
+                  <select id="rwi-bom" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select>
+                </div>
                 <div><label class="text-xs text-slate-400 block mb-1">Qty</label><input type="number" id="rwi-qty" min="1" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
                 <div><label class="text-xs text-slate-400 block mb-1">Note</label><input type="text" id="rwi-note" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
                 <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 py-2.5 rounded-xl font-bold text-xs">Issue to Rework</button>
@@ -312,8 +401,16 @@
               <h3 class="font-bold text-emerald-400 mb-3">Rework BOM Return</h3>
               <form id="rwr-form" class="space-y-3">
                 <div><label class="text-xs text-slate-400 block mb-1">Date</label><input type="date" id="rwr-date" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
-                <div><label class="text-xs text-slate-400 block mb-1">Batch</label><select id="rwr-batch" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select></div>
-                <div><label class="text-xs text-slate-400 block mb-1">BOM Item</label><select id="rwr-bom" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select></div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div><label class="text-xs text-slate-400 block mb-1">1. Model</label><select id="rwr-model" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+                  <div><label class="text-xs text-slate-400 block mb-1">2. Batch</label><select id="rwr-batchno" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+                  <div><label class="text-xs text-slate-400 block mb-1">3. Color</label><select id="rwr-batch" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-2 text-xs"></select></div>
+                </div>
+                <div>
+                  <label class="text-xs text-slate-400 block mb-1">4. Search & Select BOM</label>
+                  <input type="text" id="rwr-bom-search" placeholder="🔍 Search BOM..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs mb-1.5" />
+                  <select id="rwr-bom" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select>
+                </div>
                 <div><label class="text-xs text-slate-400 block mb-1">Return Type</label><select id="rwr-type" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"><option value="GOOD">Good Return</option><option value="FAULTY">Faulty Return</option><option value="WASTAGE">Wastage Return</option></select></div>
                 <div><label class="text-xs text-slate-400 block mb-1">Qty</label><input type="number" id="rwr-qty" min="1" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
                 <div><label class="text-xs text-slate-400 block mb-1">Note</label><input type="text" id="rwr-note" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
@@ -327,14 +424,18 @@
           </div>
         </section>
 
-        <!-- 9. SERVICE SEND (ONLY BOM) -->
+        <!-- 10. SERVICE SEND (ONLY BOM + BOM SEARCH) -->
         <section id="tab-service" class="tab-view hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5">
             <h3 class="font-bold text-red-400 mb-2">Service Send (Only BOM — ফেরত আসবে না)</h3>
             <form id="srv-form" class="space-y-3">
               <div><label class="text-xs text-slate-400 block mb-1">Date</label><input type="date" id="srv-date" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
               <div><label class="text-xs text-slate-400 block mb-1">Deduct From</label><select id="srv-src" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"><option value="faulty">Faulty Stock</option><option value="good">Good Stock</option></select></div>
-              <div><label class="text-xs text-slate-400 block mb-1">BOM Item</label><select id="srv-bom" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select></div>
+              <div>
+                <label class="text-xs text-slate-400 block mb-1">Search & Select BOM</label>
+                <input type="text" id="srv-bom-search" placeholder="🔍 Search BOM..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs mb-1.5" />
+                <select id="srv-bom" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select>
+              </div>
               <div><label class="text-xs text-slate-400 block mb-1">Qty</label><input type="number" id="srv-qty" min="1" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
               <div><label class="text-xs text-slate-400 block mb-1">Note / Vendor</label><input type="text" id="srv-note" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
               <button type="submit" class="w-full bg-red-600 hover:bg-red-700 py-2.5 rounded-xl font-bold text-xs">Confirm Service Send</button>
@@ -384,6 +485,7 @@
       document.querySelectorAll('input[type="date"]').forEach(i => { if (!i.id.startsWith("mr-") && !i.id.startsWith("tx-") && !i.value) i.value = t; });
     }
 
+    // AUTH
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const errEl = document.getElementById("login-err"); errEl.classList.add("hidden");
@@ -393,21 +495,15 @@
     document.getElementById("logout-btn").addEventListener("click", () => signOut(auth));
 
     function applyPermissions() {
-      const isAdmin = state.user.role === "admin";
-      const perms = state.user.permissions || {};
-      let firstAllowedBtn = null;
+      const isAdmin = state.user.role === "admin", perms = state.user.permissions || {};
+      let firstBtn = null;
       document.querySelectorAll(".tab-btn[data-perm]").forEach(btn => {
-        const allowed = isAdmin || perms[btn.dataset.perm] !== false;
-        btn.classList.toggle("hidden", !allowed);
-        if (allowed && !firstAllowedBtn) firstAllowedBtn = btn;
+        const ok = isAdmin || perms[btn.dataset.perm] !== false;
+        btn.classList.toggle("hidden", !ok);
+        if (ok && !firstBtn) firstBtn = btn;
       });
-      if (firstAllowedBtn) {
-        document.getElementById("no-perm-msg").classList.add("hidden");
-        firstAllowedBtn.click();
-      } else {
-        document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
-        document.getElementById("no-perm-msg").classList.remove("hidden");
-      }
+      if (firstBtn) { document.getElementById("no-perm-msg").classList.add("hidden"); firstBtn.click(); }
+      else { document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden")); document.getElementById("no-perm-msg").classList.remove("hidden"); }
     }
 
     onAuthStateChanged(auth, async (u) => {
@@ -418,14 +514,12 @@
         await setDoc(uRef, { name: "Super Admin", email: u.email, role: "admin", active: true, createdAt: serverTimestamp() });
         uSnap = await getDoc(uRef);
       }
-      if (!uSnap.exists() || !uSnap.data().active) { alert("আপনার অ্যাকাউন্টটি অ্যাক্টিভ নয় বা অনুমোদিত নয়।"); await signOut(auth); return; }
+      if (!uSnap.exists() || !uSnap.data().active) { alert("আপনার অ্যাকাউন্টটি অ্যাক্টিভ নয়।"); await signOut(auth); return; }
       state.user = { uid: u.uid, ...uSnap.data() };
       document.getElementById("user-name-badge").textContent = `${state.user.name} (${state.user.email})`;
       document.getElementById("login-overlay").classList.add("hidden");
       document.getElementById("user-app").classList.remove("hidden");
-      setDefaults();
-      applyPermissions();
-      await syncAll();
+      setDefaults(); applyPermissions(); await syncAll();
     });
 
     window.toggleSidebar = () => document.getElementById("sidebar").classList.toggle("-translate-x-full");
@@ -436,6 +530,74 @@
       btn.className = btn.className.replace("text-slate-300 hover:bg-slate-800", "bg-emerald-600 text-white");
       document.getElementById("sidebar").classList.add("-translate-x-full");
     };
+    window.goTab = (tabId) => {
+      const btn = document.querySelector(`.tab-btn[onclick*="'${tabId}'"]`);
+      if (btn && !btn.classList.contains("hidden")) btn.click();
+    };
+
+    // BOM SEARCH HELPER
+    function fillBomSelect(selectId, queryStr = "", filterIds = null) {
+      const el = document.getElementById(selectId); if (!el) return;
+      const prev = el.value, q = queryStr.trim().toLowerCase();
+      const items = state.bomItems.filter(b => {
+        if (filterIds && !filterIds.has(b.id)) return false;
+        if (q && !`${b.code} ${b.name}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      el.innerHTML = '<option value="">-- Select BOM --</option>' + items.map(b => `<option value="${b.id}">${b.code} - ${b.name} (Good:${b.goodStock||0}, Faulty:${b.faultyStock||0})</option>`).join("");
+      if (items.some(i => i.id === prev)) el.value = prev;
+      else if (q && items.length === 1) el.value = items[0].id;
+    }
+
+    function attachBomSearch(inputId, selectId, getAllowedSet = null) {
+      const inp = document.getElementById(inputId); if (!inp) return;
+      inp.addEventListener("input", () => fillBomSelect(selectId, inp.value, getAllowedSet ? getAllowedSet() : null));
+    }
+    attachBomSearch("rcv-bom-search", "rcv-bom");
+    attachBomSearch("sfw-bom-search", "sfw-bom");
+    attachBomSearch("pr-bom-search", "pr-bom", () => {
+      const b = state.batches.find(x => x.id === document.getElementById("pr-batch").value);
+      return b?.recipeItems?.length ? new Set(b.recipeItems.map(i => i.bomId)) : null;
+    });
+    attachBomSearch("rwi-bom-search", "rwi-bom");
+    attachBomSearch("rwr-bom-search", "rwr-bom");
+    attachBomSearch("srv-bom-search", "srv-bom");
+
+    // MODEL -> BATCH -> COLOR CASCADING HELPER
+    function setupBatchCascade(prefix, onSelectBatch) {
+      const mEl = document.getElementById(`${prefix}-model`);
+      const bEl = document.getElementById(`${prefix}-batchno`);
+      const cEl = document.getElementById(`${prefix}-batch`);
+
+      mEl.addEventListener("change", () => {
+        const mName = mEl.value;
+        const bNos = [...new Set(state.batches.filter(b => b.modelName === mName).map(b => b.batchNo))];
+        bEl.innerHTML = '<option value="">-- Batch --</option>' + bNos.map(n => `<option value="${n}">${n}</option>`).join("");
+        cEl.innerHTML = '<option value="">-- Color --</option>';
+        if (onSelectBatch) onSelectBatch(null);
+      });
+      bEl.addEventListener("change", () => {
+        const mName = mEl.value, bNo = bEl.value;
+        const cols = state.batches.filter(b => b.modelName === mName && b.batchNo === bNo);
+        cEl.innerHTML = '<option value="">-- Color --</option>' + cols.map(b => `<option value="${b.id}">${b.color}</option>`).join("");
+        if (cols.length === 1) { cEl.value = cols[0].id; if (onSelectBatch) onSelectBatch(cols[0]); }
+        else if (onSelectBatch) onSelectBatch(null);
+      });
+      cEl.addEventListener("change", () => {
+        const batch = state.batches.find(x => x.id === cEl.value) || null;
+        if (onSelectBatch) onSelectBatch(batch);
+      });
+    }
+
+    setupBatchCascade("sfg", showSfgBatchInfo);
+    setupBatchCascade("pk", showPkBatchInfo);
+    setupBatchCascade("pr", (b) => {
+      const allowed = b?.recipeItems?.length ? new Set(b.recipeItems.map(i => i.bomId)) : null;
+      fillBomSelect("pr-bom", document.getElementById("pr-bom-search").value, allowed);
+      renderProdReturnDue();
+    });
+    setupBatchCascade("rwi");
+    setupBatchCascade("rwr");
 
     window.syncAll = async () => {
       const [bS, mS, rS, btS, tS] = await Promise.all([
@@ -451,100 +613,115 @@
       state.batches = btS.docs.map(d => ({ id: d.id, ...d.data() }));
       state.transactions = tS.docs.map(d => ({ id: d.id, ...d.data() }));
 
-      populateDropdowns(); renderDashboard(); renderMasterReport(); renderHistoryTable(); renderSfgTable(); renderReworkSummary(); renderServiceHistory();
+      populateDropdowns();
+      renderDashboard();
+      renderSfgStockSheet();
+      renderMasterReport();
+      renderHistoryTable();
+      renderSfgTable();
+      renderReworkSummary();
+      renderServiceHistory();
     };
 
     function populateDropdowns() {
-      const bomOpts = '<option value="">-- Select BOM --</option>' + state.bomItems.map(b => `<option value="${b.id}">${b.code} - ${b.name} (Good:${b.goodStock||0}, Faulty:${b.faultyStock||0})</option>`).join("");
-      ["rcv-bom", "sfw-bom", "pr-bom", "rwi-bom", "rwr-bom", "srv-bom"].forEach(id => document.getElementById(id).innerHTML = bomOpts);
+      ["rcv-bom", "sfw-bom", "pr-bom", "rwi-bom", "rwr-bom", "srv-bom"].forEach(id => {
+        const sInp = document.getElementById(`${id}-search`);
+        fillBomSelect(id, sInp ? sInp.value : "");
+      });
 
-      const modOpts = '<option value="">-- Select Model --</option>' + state.models.map(m => `<option value="${m.id}">${m.modelName}</option>`).join("");
+      // Unique Models by modelName (prevents duplicate R2407 issue too!)
+      const uniqModNames = [...new Set(state.models.map(m => m.modelName))];
+      const modOpts = '<option value="">-- Select Model --</option>' + uniqModNames.map(n => `<option value="${n}">${n}</option>`).join("");
       document.getElementById("pd-model").innerHTML = modOpts;
       document.getElementById("arcv-model").innerHTML = modOpts;
 
-      const modFilter = '<option value="">All Models</option>' + state.models.map(m => `<option value="${m.id}">${m.modelName}</option>`).join("");
-      document.getElementById("mr-model").innerHTML = modFilter;
-      document.getElementById("tx-model").innerHTML = modFilter;
+      const batchModNames = [...new Set(state.batches.map(b => b.modelName))];
+      const batchModOpts = '<option value="">-- Model --</option>' + batchModNames.map(n => `<option value="${n}">${n}</option>`).join("");
+      ["sfg-model", "pk-model", "pr-model", "rwi-model", "rwr-model"].forEach(id => {
+        document.getElementById(id).innerHTML = batchModOpts;
+        const p = id.split("-")[0];
+        document.getElementById(`${p}-batchno`).innerHTML = '<option value="">-- Batch --</option>';
+        document.getElementById(`${p}-batch`).innerHTML = '<option value="">-- Color --</option>';
+      });
 
-      const batchOpts = '<option value="">-- Select Batch --</option>' + state.batches.map(b => `<option value="${b.id}">${b.modelName} | ${b.color} | ${b.batchNo}</option>`).join("");
-      ["sfg-batch", "pk-batch", "pr-batch", "rwi-batch", "rwr-batch"].forEach(id => document.getElementById(id).innerHTML = batchOpts);
+      const allModFilter = '<option value="">All Models</option>' + uniqModNames.map(n => `<option value="${n}">${n}</option>`).join("");
+      document.getElementById("mr-model").innerHTML = allModFilter;
+      document.getElementById("sfgs-model").innerHTML = allModFilter;
+      document.getElementById("tx-model").innerHTML = allModFilter;
+      onMrModelChange();
+      onSfgStockModelChange();
     }
 
-    // AUTO MODEL+COLOR BOM RECEIVE (EDITABLE QTY)
+    function getColorsForModelName(mName) {
+      return [...new Set(state.models.filter(m => m.modelName === mName).flatMap(m => m.colors || []))];
+    }
+    function findRecipe(mName, color) {
+      return state.recipes.find(r => r.modelName === mName && r.color === color);
+    }
+
+    // AUTO MODEL+COLOR BOM RECEIVE
     window.onAutoRcvModelChange = () => {
-      const m = state.models.find(x => x.id === document.getElementById("arcv-model").value);
-      document.getElementById("arcv-color").innerHTML = m ? '<option value="">-- Color --</option>' + m.colors.map(c => `<option value="${c}">${c}</option>`).join("") : "";
+      const cols = getColorsForModelName(document.getElementById("arcv-model").value);
+      document.getElementById("arcv-color").innerHTML = cols.length ? '<option value="">-- Color --</option>' + cols.map(c => `<option value="${c}">${c}</option>`).join("") : "";
       renderAutoRcvTable();
     };
     window.renderAutoRcvTable = () => {
-      const mId = document.getElementById("arcv-model").value, col = document.getElementById("arcv-color").value, qty = Number(document.getElementById("arcv-qty").value || 0);
-      const rcp = state.recipes.find(r => r.id === `${mId}_${col}`);
-      const tb = document.getElementById("arcv-tbody");
-      if (!rcp || !rcp.items?.length) { tb.innerHTML = `<tr><td colspan="5" class="p-3 text-center text-slate-500">এই Model + Color-এর কোনো BOM Recipe সেট করা নেই</td></tr>`; return; }
+      const mName = document.getElementById("arcv-model").value, col = document.getElementById("arcv-color").value, qty = Number(document.getElementById("arcv-qty").value || 0);
+      const rcp = findRecipe(mName, col), tb = document.getElementById("arcv-tbody");
+      if (!rcp?.items?.length) { tb.innerHTML = `<tr><td colspan="5" class="p-3 text-center text-slate-500">Recipe পাওয়া যায়নি</td></tr>`; return; }
       tb.innerHTML = rcp.items.map(it => {
         const b = state.bomItems.find(x => x.id === it.bomId) || { goodStock: 0 };
-        const calc = qty > 0 ? it.usageQty * qty : 0;
-        return `<tr>
+        return `<tr class="arcv-row" data-text="${it.bomCode} ${it.bomName}">
           <td class="p-2">${it.bomCode}</td><td class="p-2 font-semibold">${it.bomName}</td><td class="p-2">${it.usageQty}</td>
           <td class="p-2 text-blue-400">${b.goodStock || 0}</td>
-          <td class="p-2"><input type="number" min="0" value="${calc}" data-bomid="${it.bomId}" class="arcv-inp w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded px-2.5 py-1 text-xs font-bold text-emerald-300" /></td>
+          <td class="p-2"><input type="number" min="0" value="${qty > 0 ? it.usageQty * qty : 0}" data-bomid="${it.bomId}" class="arcv-inp w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1 text-xs font-bold text-emerald-300" /></td>
         </tr>`;
       }).join("");
+      filterAutoRcvRows();
+    };
+    window.filterAutoRcvRows = () => {
+      const q = document.getElementById("arcv-bom-filter").value.trim().toLowerCase();
+      document.querySelectorAll(".arcv-row").forEach(tr => tr.classList.toggle("hidden", q && !tr.dataset.text.toLowerCase().includes(q)));
     };
     window.submitAutoReceive = async () => {
       const date = document.getElementById("arcv-date").value || new Date().toISOString().split("T")[0];
-      const modelId = document.getElementById("arcv-model").value, color = document.getElementById("arcv-color").value;
+      const modelName = document.getElementById("arcv-model").value, color = document.getElementById("arcv-color").value;
       const batchNo = document.getElementById("arcv-batch").value.trim(), note = document.getElementById("arcv-note").value.trim();
-      const mod = state.models.find(m => m.id === modelId);
+      const mod = state.models.find(m => m.modelName === modelName);
       const entries = [];
-      document.querySelectorAll(".arcv-inp").forEach(inp => {
-        const q = Number(inp.value || 0);
-        if (q > 0) entries.push({ bomId: inp.dataset.bomid, qty: q });
-      });
-      if (!entries.length) return toast("রিসিভ করার মতো কোনো BOM Qty নেই!", false);
+      document.querySelectorAll(".arcv-inp").forEach(inp => { const q = Number(inp.value || 0); if (q > 0) entries.push({ bomId: inp.dataset.bomid, qty: q }); });
+      if (!entries.length) return toast("রিসিভ করার মতো BOM Qty দিন!", false);
       try {
         await runTransaction(db, async (t) => {
           const reads = [];
-          for (const e of entries) {
-            const ref = doc(db, "bom_items", e.bomId);
-            const s = await t.get(ref);
-            if (s.exists()) reads.push({ ref, data: s.data(), qty: e.qty, bomId: e.bomId });
-          }
+          for (const e of entries) { const ref = doc(db, "bom_items", e.bomId), s = await t.get(ref); if (s.exists()) reads.push({ ref, data: s.data(), qty: e.qty, bomId: e.bomId }); }
           for (const r of reads) {
             t.update(r.ref, { goodStock: (r.data.goodStock || 0) + r.qty });
-            t.set(doc(collection(db, "transactions")), {
-              date, type: "BOM_RECEIVE",
-              modelId: modelId || "", modelName: mod?.modelName || "", color: color || "", batchNo: batchNo || "",
-              bomId: r.bomId, bomCode: r.data.code, bomName: r.data.name,
-              qty: r.qty, note: note || `Auto Receive (${mod?.modelName || ""} ${color})`,
-              userEmail: state.user.email, userName: state.user.name, createdAt: serverTimestamp()
-            });
+            t.set(doc(collection(db, "transactions")), { date, type: "BOM_RECEIVE", modelId: mod?.id || "", modelName, color, batchNo, bomId: r.bomId, bomCode: r.data.code, bomName: r.data.name, qty: r.qty, note: note || `Auto Receive (${modelName} ${color})`, userEmail: state.user.email, userName: state.user.name, createdAt: serverTimestamp() });
           }
         });
-        document.getElementById("arcv-qty").value = ""; document.getElementById("arcv-note").value = "";
-        renderAutoRcvTable();
-        toast(`${entries.length} টি BOM সফলভাবে Good Stock-এ রিসিভ হয়েছে!`);
-        await syncAll();
+        document.getElementById("arcv-qty").value = ""; document.getElementById("arcv-note").value = ""; renderAutoRcvTable();
+        toast(`${entries.length} টি BOM Good Stock-এ রিসিভ হয়েছে!`); await syncAll();
       } catch (err) { toast(err.message, false); }
     };
 
-    // SINGLE & BULK RECEIVE + STORE FW
+    // SINGLE, BULK & STORE FW
     document.getElementById("rcv-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const date = document.getElementById("rcv-date").value, bomId = document.getElementById("rcv-bom").value, qty = Number(document.getElementById("rcv-qty").value), note = document.getElementById("rcv-note").value.trim();
       try {
         await runTransaction(db, async (t) => {
-          const ref = doc(db, "bom_items", bomId), s = await t.get(ref), b = s.data();
+          const ref = doc(db, "bom_items", bomId), b = (await t.get(ref)).data();
           t.update(ref, { goodStock: (b.goodStock || 0) + qty });
           t.set(doc(collection(db, "transactions")), { date, type: "BOM_RECEIVE", bomId, bomCode: b.code, bomName: b.name, qty, note, userEmail: state.user.email, userName: state.user.name, createdAt: serverTimestamp() });
         });
-        e.target.reset(); document.getElementById("rcv-date").value = date; toast("BOM Good Stock-এ জমা হয়েছে!"); await syncAll();
+        e.target.reset(); document.getElementById("rcv-date").value = date; toast("BOM রিসিভ হয়েছে!"); await syncAll();
       } catch (err) { toast(err.message, false); }
     });
     window.dlRcvTemplate = () => { const ws=XLSX.utils.json_to_sheet([{code:"PCBA-01",qty:500,note:"Challan-01"}]); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,"Receive"); XLSX.writeFile(wb,"BOM_Receive_Template.xlsx"); };
     window.uploadBulkReceive = async () => {
       const date = document.getElementById("brcv-date").value || new Date().toISOString().split("T")[0], f = document.getElementById("brcv-file").files[0];
-      if (!f) return toast("ফাইল সিলেক্ট করুন", false);
+      if (!f) return toast("ফাইল দিন", false);
       const wb = XLSX.read(await f.arrayBuffer()), rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]); let c = 0;
       for (const r of rows) {
         const bom = state.bomItems.find(b => b.code.toLowerCase() === String(r.code||"").trim().toLowerCase()), qty = Number(r.qty||0);
@@ -559,7 +736,7 @@
       const date=document.getElementById("sfw-date").value, type=document.getElementById("sfw-type").value, bomId=document.getElementById("sfw-bom").value, qty=Number(document.getElementById("sfw-qty").value), note=document.getElementById("sfw-note").value.trim();
       try {
         await runTransaction(db, async (t) => {
-          const ref=doc(db,"bom_items",bomId), s=await t.get(ref), b=s.data();
+          const ref=doc(db,"bom_items",bomId), b=(await t.get(ref)).data();
           if((b.goodStock||0)<qty) throw new Error("Good Stock-এ পর্যাপ্ত মাল নেই!");
           const upd={goodStock:b.goodStock-qty}; if(type==="STORE_FAULTY") upd.faultyStock=(b.faultyStock||0)+qty; else upd.wastageQty=(b.wastageQty||0)+qty;
           t.update(ref,upd); t.set(doc(collection(db,"transactions")),{date,type,bomId,bomCode:b.code,bomName:b.name,qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()});
@@ -569,34 +746,42 @@
     });
 
     // PRODUCTION DISPATCH
-    window.onPdModelChange = () => { const m=state.models.find(x=>x.id===document.getElementById("pd-model").value); document.getElementById("pd-color").innerHTML=m?'<option value="">-- Color --</option>'+m.colors.map(c=>`<option value="${c}">${c}</option>`).join(""):""; renderPdPreview(); };
+    window.onPdModelChange = () => {
+      const cols = getColorsForModelName(document.getElementById("pd-model").value);
+      document.getElementById("pd-color").innerHTML = cols.length ? '<option value="">-- Color --</option>' + cols.map(c => `<option value="${c}">${c}</option>`).join("") : "";
+      renderPdPreview();
+    };
     window.renderPdPreview = () => {
-      const rcp=state.recipes.find(r=>r.id===`${document.getElementById("pd-model").value}_${document.getElementById("pd-color").value}`), qty=Number(document.getElementById("pd-qty").value||0), tb=document.getElementById("pd-preview-tbody");
-      if(!rcp||!rcp.items?.length){tb.innerHTML=`<tr><td colspan="5" class="p-3 text-center text-slate-500">Recipe নেই</td></tr>`;return;}
-      tb.innerHTML=rcp.items.map(it=>{const b=state.bomItems.find(x=>x.id===it.bomId)||{goodStock:0}, req=it.usageQty*qty, ok=(b.goodStock||0)>=req; return `<tr><td class="p-2">${it.bomCode} - ${it.bomName}</td><td class="p-2">${it.usageQty}</td><td class="p-2 font-bold">${req}</td><td class="p-2">${b.goodStock||0}</td><td class="p-2">${ok?'<span class="text-emerald-400 font-bold">OK</span>':'<span class="text-red-400 font-bold">Short</span>'}</td></tr>`;}).join("");
+      const rcp = findRecipe(document.getElementById("pd-model").value, document.getElementById("pd-color").value), qty = Number(document.getElementById("pd-qty").value || 0);
+      const q = document.getElementById("pd-bom-search").value.trim().toLowerCase(), tb = document.getElementById("pd-preview-tbody");
+      if (!rcp?.items?.length) { tb.innerHTML = `<tr><td colspan="5" class="p-3 text-center text-slate-500">Recipe নেই</td></tr>`; return; }
+      tb.innerHTML = rcp.items.filter(it => !q || `${it.bomCode} ${it.bomName}`.toLowerCase().includes(q)).map(it => {
+        const b = state.bomItems.find(x => x.id === it.bomId) || { goodStock: 0 }, req = it.usageQty * qty, ok = (b.goodStock || 0) >= req;
+        return `<tr><td class="p-2">${it.bomCode} - ${it.bomName}</td><td class="p-2">${it.usageQty}</td><td class="p-2 font-bold">${req}</td><td class="p-2">${b.goodStock||0}</td><td class="p-2">${ok?'<span class="text-emerald-400 font-bold">OK</span>':'<span class="text-red-400 font-bold">Short</span>'}</td></tr>`;
+      }).join("");
     };
     document.getElementById("pd-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const date=document.getElementById("pd-date").value, modelId=document.getElementById("pd-model").value, color=document.getElementById("pd-color").value, batchNo=document.getElementById("pd-batch").value.trim(), qty=Number(document.getElementById("pd-qty").value), note=document.getElementById("pd-note").value.trim();
-      const mod=state.models.find(m=>m.id===modelId), rcp=state.recipes.find(r=>r.id===`${modelId}_${color}`);
+      const date=document.getElementById("pd-date").value, modelName=document.getElementById("pd-model").value, color=document.getElementById("pd-color").value, batchNo=document.getElementById("pd-batch").value.trim(), qty=Number(document.getElementById("pd-qty").value), note=document.getElementById("pd-note").value.trim();
+      const rcp = findRecipe(modelName, color), mod = state.models.find(m => m.id === rcp?.modelId) || state.models.find(m => m.modelName === modelName);
       if(!rcp?.items?.length) return toast("রেসিপি নেই!",false);
-      const batchId=`${modelId}_${color}_${batchNo}`.replace(/[^a-zA-Z0-9_-]/g,"_");
+      const batchId=`${mod.id}_${color}_${batchNo}`.replace(/[^a-zA-Z0-9_-]/g,"_");
       try {
         await runTransaction(db, async (t) => {
           const bRef=doc(db,"batches",batchId), bSnap=await t.get(bRef), reads=[];
           for(const it of rcp.items){ const ref=doc(db,"bom_items",it.bomId), s=await t.get(ref), need=it.usageQty*qty; if((s.data().goodStock||0)<need) throw new Error(`${it.bomName} স্টকে কম!`); reads.push({ref,data:s.data(),need}); }
           for(const r of reads) t.update(r.ref,{goodStock:(r.data.goodStock||0)-r.need});
           if(bSnap.exists()) t.update(bRef,{dispatchedQty:(bSnap.data().dispatchedQty||0)+qty});
-          else t.set(bRef,{modelId,modelName:mod.modelName,color,batchNo,recipeItems:rcp.items,dispatchedQty:qty,sfgReceivedQty:0,packingSentQty:0,prodRetGood:{},prodRetFaulty:{},prodRetWastage:{},reworkIssued:{},reworkRetGood:{},reworkRetFaulty:{},reworkRetWastage:{},createdAt:serverTimestamp()});
-          t.set(doc(collection(db,"transactions")),{date,type:"PROD_DISPATCH",batchId,modelId,modelName:mod.modelName,color,batchNo,recipeItems:rcp.items,qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()});
+          else t.set(bRef,{modelId:mod.id,modelName,color,batchNo,recipeItems:rcp.items,dispatchedQty:qty,sfgReceivedQty:0,packingSentQty:0,prodRetGood:{},prodRetFaulty:{},prodRetWastage:{},reworkIssued:{},reworkRetGood:{},reworkRetFaulty:{},reworkRetWastage:{},createdAt:serverTimestamp()});
+          t.set(doc(collection(db,"transactions")),{date,type:"PROD_DISPATCH",batchId,modelId:mod.id,modelName,color,batchNo,recipeItems:rcp.items,qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()});
         });
         e.target.reset(); document.getElementById("pd-date").value=date; toast("Production Dispatch সফল!"); await syncAll();
       } catch (err) { toast(err.message, false); }
     });
 
     // SFG & PACKING
-    window.showSfgBatchInfo = () => { const b=state.batches.find(x=>x.id===document.getElementById("sfg-batch").value); document.getElementById("sfg-info").textContent=b?`Disp: ${b.dispatchedQty} | SFG: ${b.sfgReceivedQty} | WIP: ${b.dispatchedQty-b.sfgReceivedQty}`:""; };
-    window.showPkBatchInfo = () => { const b=state.batches.find(x=>x.id===document.getElementById("pk-batch").value); document.getElementById("pk-info").textContent=b?`SFG: ${b.sfgReceivedQty} | Pack: ${b.packingSentQty} | In-Hand: ${(b.sfgReceivedQty||0)-(b.packingSentQty||0)}`:""; };
+    function showSfgBatchInfo(b) { document.getElementById("sfg-info").textContent = b ? `Dispatched: ${b.dispatchedQty} | SFG Made: ${b.sfgReceivedQty} | WIP: ${b.dispatchedQty - b.sfgReceivedQty}` : ""; }
+    function showPkBatchInfo(b) { document.getElementById("pk-info").textContent = b ? `SFG Made: ${b.sfgReceivedQty} | Packing Sent: ${b.packingSentQty} | In-Hand SFG: ${(b.sfgReceivedQty||0) - (b.packingSentQty||0)}` : ""; }
     document.getElementById("sfg-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const date=document.getElementById("sfg-date").value, batchId=document.getElementById("sfg-batch").value, qty=Number(document.getElementById("sfg-qty").value), note=document.getElementById("sfg-note").value.trim();
@@ -625,10 +810,10 @@
     });
 
     // PROD RETURN, REWORK & SERVICE
-    window.renderProdReturnDue = () => {
+    function renderProdReturnDue() {
       const b=state.batches.find(x=>x.id===document.getElementById("pr-batch").value);
       document.getElementById("pr-due-tbody").innerHTML=b?(b.recipeItems||[]).map(it=>{const iss=(b.dispatchedQty||0)*it.usageQty, used=(b.sfgReceivedQty||0)*it.usageQty, ret=(b.prodRetGood?.[it.bomId]||0)+(b.prodRetFaulty?.[it.bomId]||0)+(b.prodRetWastage?.[it.bomId]||0), due=Math.max(0,iss-used-ret); return `<tr><td class="p-2">${it.bomCode} - ${it.bomName}</td><td class="p-2">${iss}</td><td class="p-2">${used}</td><td class="p-2">${ret}</td><td class="p-2 font-bold ${due>0?'text-amber-400':'text-emerald-400'}">${due}</td></tr>`;}).join(""):"";
-    };
+    }
     document.getElementById("pr-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const date=document.getElementById("pr-date").value, batchId=document.getElementById("pr-batch").value, bomId=document.getElementById("pr-bom").value, returnType=document.getElementById("pr-type").value, qty=Number(document.getElementById("pr-qty").value), note=document.getElementById("pr-note").value.trim();
@@ -683,34 +868,82 @@
       } catch (err) { toast(err.message, false); }
     });
 
-    // REPORTS
+    // DASHBOARD, SFG STOCK SHEET & MASTER REPORT
     function renderDashboard() {
       const sum = fn => state.bomItems.reduce((a,b)=>a+fn(b),0);
-      document.getElementById("st-good").textContent=sum(b=>b.goodStock||0); document.getElementById("st-faulty").textContent=sum(b=>b.faultyStock||0);
-      document.getElementById("st-wastage").textContent=sum(b=>b.wastageQty||0); document.getElementById("st-sfg").textContent=state.batches.reduce((a,b)=>a+((b.sfgReceivedQty||0)-(b.packingSentQty||0)),0);
-      const low=state.bomItems.filter(b=>(b.goodStock||0)<=(b.minAlert||0));
-      document.getElementById("dash-low-tbody").innerHTML=low.length?low.map(b=>`<tr><td class="py-2">${b.code}</td><td>${b.name}</td><td class="text-red-400 font-bold">${b.goodStock||0}</td><td>${b.minAlert||0}</td></tr>`).join(""):`<tr><td colspan="4" class="py-3 text-center text-slate-500">সব পর্যাপ্ত স্টকে আছে</td></tr>`;
-      document.getElementById("dash-batch-tbody").innerHTML=state.batches.slice(0,10).map(b=>`<tr><td class="py-2">${b.modelName} (${b.color})</td><td>${b.batchNo}</td><td>${b.dispatchedQty}</td><td>${b.sfgReceivedQty}</td><td>${b.packingSentQty}</td><td class="text-emerald-400 font-bold">${(b.sfgReceivedQty||0)-(b.packingSentQty||0)}</td></tr>`).join("");
+      document.getElementById("st-good").textContent = sum(b=>b.goodStock||0);
+      document.getElementById("st-faulty").textContent = sum(b=>b.faultyStock||0);
+      document.getElementById("st-wastage").textContent = sum(b=>b.wastageQty||0);
+      document.getElementById("st-service").textContent = sum(b=>b.serviceSentQty||0);
+      document.getElementById("st-sfg").textContent = state.batches.reduce((a,b)=>a+((b.sfgReceivedQty||0)-(b.packingSentQty||0)),0);
+      document.getElementById("st-wip").textContent = state.batches.reduce((a,b)=>a+Math.max(0,(b.dispatchedQty||0)-(b.sfgReceivedQty||0)),0);
+      document.getElementById("st-pack").textContent = state.batches.reduce((a,b)=>a+(b.packingSentQty||0),0);
+
+      const low = state.bomItems.filter(b=>(b.goodStock||0)<=(b.minAlert||0));
+      document.getElementById("st-lowcnt").textContent = low.length;
+      document.getElementById("dash-low-tbody").innerHTML = low.length ? low.slice(0,8).map(b=>`<tr><td class="py-2">${b.code}</td><td>${b.name}</td><td class="text-rose-400 font-bold">${b.goodStock||0}</td><td>${b.minAlert||0}</td></tr>`).join("") : `<tr><td colspan="4" class="py-3 text-center text-slate-500">সব পর্যাপ্ত স্টকে আছে</td></tr>`;
+      document.getElementById("dash-batch-tbody").innerHTML = state.batches.slice(0,8).map(b=>`<tr><td class="py-2">${b.modelName} (${b.color})</td><td>${b.batchNo}</td><td class="text-cyan-400">${(b.dispatchedQty||0)-(b.sfgReceivedQty||0)}</td><td class="text-emerald-400 font-bold">${(b.sfgReceivedQty||0)-(b.packingSentQty||0)}</td></tr>`).join("");
+      document.getElementById("dash-recent-tbody").innerHTML = state.transactions.slice(0,8).map(t=>`<tr><td class="py-2">${t.date}</td><td><span class="bg-slate-800 px-1.5 py-0.5 rounded text-[10px]">${t.type}</span></td><td class="font-bold">${t.qty}</td></tr>`).join("");
     }
-    function renderSfgTable() { document.getElementById("sfg-table-tbody").innerHTML=state.batches.map(b=>`<tr><td class="p-2">${b.modelName}</td><td class="p-2">${b.color}</td><td class="p-2 font-bold">${b.batchNo}</td><td class="p-2">${b.sfgReceivedQty}</td><td class="p-2">${b.packingSentQty}</td><td class="p-2 font-bold text-emerald-400">${(b.sfgReceivedQty||0)-(b.packingSentQty||0)}</td></tr>`).join(""); }
+
+    window.onSfgStockModelChange = () => {
+      const m = document.getElementById("sfgs-model").value;
+      const bNos = [...new Set(state.batches.filter(b => !m || b.modelName === m).map(b => b.batchNo))];
+      document.getElementById("sfgs-batch").innerHTML = '<option value="">All Batches</option>' + bNos.map(n => `<option value="${n}">${n}</option>`).join("");
+      renderSfgStockSheet();
+    };
+    window.renderSfgStockSheet = () => {
+      const m = document.getElementById("sfgs-model").value, bNo = document.getElementById("sfgs-batch").value;
+      const list = state.batches.filter(b => (!m || b.modelName === m) && (!bNo || b.batchNo === bNo));
+      let totH = 0, totP = 0; const colMap = {};
+      list.forEach(b => {
+        const s = b.sfgReceivedQty || 0, p = b.packingSentQty || 0, h = s - p;
+        totH += h; totP += p;
+        const k = `${b.modelName}__${b.color}`;
+        if (!colMap[k]) colMap[k] = { model: b.modelName, color: b.color, sfg: 0, pack: 0, hand: 0 };
+        colMap[k].sfg += s; colMap[k].pack += p; colMap[k].hand += h;
+      });
+      document.getElementById("sfgs-total-hand").textContent = totH;
+      document.getElementById("sfgs-total-pack").textContent = totP;
+      document.getElementById("sfgs-color-tbody").innerHTML = Object.values(colMap).length
+        ? Object.values(colMap).map(c => `<tr><td class="p-2.5">${c.model}</td><td class="p-2.5 font-semibold">${c.color}</td><td class="p-2.5">${c.sfg}</td><td class="p-2.5">${c.pack}</td><td class="p-2.5 font-black text-emerald-400">${c.hand}</td></tr>`).join("")
+        : `<tr><td colspan="5" class="p-3 text-center text-slate-500">কোনো SFG স্টক নেই</td></tr>`;
+      document.getElementById("sfgs-detail-tbody").innerHTML = list.map(b => `<tr><td class="p-2.5">${b.modelName}</td><td class="p-2.5 font-bold">${b.batchNo}</td><td class="p-2.5">${b.color}</td><td class="p-2.5">${b.dispatchedQty}</td><td class="p-2.5">${b.sfgReceivedQty}</td><td class="p-2.5">${b.packingSentQty}</td><td class="p-2.5 font-bold text-emerald-400">${(b.sfgReceivedQty||0)-(b.packingSentQty||0)}</td></tr>`).join("");
+    };
+    window.exportSfgSheetExcel = () => { const wb = XLSX.utils.table_to_book(document.getElementById("sfgs-color-table"), { sheet: "SFG_Stock" }); XLSX.writeFile(wb, `SFG_Stock_${new Date().toISOString().split("T")[0]}.xlsx`); };
+
+    function renderSfgTable() { document.getElementById("sfg-table-tbody").innerHTML=state.batches.map(b=>`<tr><td class="p-2">${b.modelName}</td><td class="p-2 font-bold">${b.batchNo}</td><td class="p-2">${b.color}</td><td class="p-2">${b.sfgReceivedQty}</td><td class="p-2">${b.packingSentQty}</td><td class="p-2 font-bold text-emerald-400">${(b.sfgReceivedQty||0)-(b.packingSentQty||0)}</td></tr>`).join(""); }
     function renderReworkSummary() {
-      const rows=[]; for(const b of state.batches){ for(const bid of Object.keys(b.reworkIssued||{})){ const iss=b.reworkIssued[bid]||0,g=b.reworkRetGood?.[bid]||0,f=b.reworkRetFaulty?.[bid]||0,w=b.reworkRetWastage?.[bid]||0,due=Math.max(0,iss-g-f-w),bom=state.bomItems.find(x=>x.id===bid); if(iss>0||g+f+w>0) rows.push(`<tr><td class="p-2">${b.modelName} | ${b.color} | ${b.batchNo}</td><td class="p-2">${bom?bom.name:bid}</td><td class="p-2">${iss}</td><td class="p-2">${g}</td><td class="p-2">${f}</td><td class="p-2">${w}</td><td class="p-2 font-bold ${due>0?'text-amber-400':'text-emerald-400'}">${due}</td></tr>`); } }
+      const rows=[]; for(const b of state.batches){ for(const bid of Object.keys(b.reworkIssued||{})){ const iss=b.reworkIssued[bid]||0,g=b.reworkRetGood?.[bid]||0,f=b.reworkRetFaulty?.[bid]||0,w=b.reworkRetWastage?.[bid]||0,due=Math.max(0,iss-g-f-w),bom=state.bomItems.find(x=>x.id===bid); if(iss>0||g+f+w>0) rows.push(`<tr><td class="p-2">${b.modelName} | ${b.batchNo} | ${b.color}</td><td class="p-2">${bom?bom.name:bid}</td><td class="p-2">${iss}</td><td class="p-2">${g}</td><td class="p-2">${f}</td><td class="p-2">${w}</td><td class="p-2 font-bold ${due>0?'text-amber-400':'text-emerald-400'}">${due}</td></tr>`); } }
       document.getElementById("rw-tbody").innerHTML=rows.length?rows.join(""):`<tr><td colspan="7" class="p-3 text-center text-slate-500">কোনো Rework ডাটা নেই</td></tr>`;
     }
     function renderServiceHistory() { document.getElementById("srv-tbody").innerHTML=state.transactions.filter(t=>t.type==="SERVICE_SEND").map(t=>`<tr><td class="p-2">${t.date}</td><td class="p-2">${t.bomCode} - ${t.bomName}</td><td class="p-2">${t.source}</td><td class="p-2 font-bold text-red-400">${t.qty}</td><td class="p-2">${t.note||""}</td><td class="p-2">${t.userName||t.userEmail}</td></tr>`).join(""); }
     window.renderHistoryTable = () => {
-      const from=document.getElementById("tx-from").value,to=document.getElementById("tx-to").value,mId=document.getElementById("tx-model").value,q=document.getElementById("tx-search").value.trim().toLowerCase();
-      document.getElementById("tx-tbody").innerHTML=state.transactions.filter(t=>(!from||t.date>=from)&&(!to||t.date<=to)&&(!mId||t.modelId===mId)&&(!q||`${t.batchNo||""} ${t.bomName||""} ${t.bomCode||""}`.toLowerCase().includes(q))).map(t=>`<tr><td class="p-2.5">${t.date}</td><td class="p-2.5"><span class="bg-slate-800 px-2 py-0.5 rounded text-[10px] font-bold">${t.type}</span></td><td class="p-2.5">${t.modelName?`${t.modelName} | ${t.color} | <b>${t.batchNo}</b>`:"-"}</td><td class="p-2.5">${t.bomName?`${t.bomCode} - ${t.bomName}`:(t.note||"-")}</td><td class="p-2.5 font-bold">${t.qty}</td><td class="p-2.5 text-slate-400">${t.userName||t.userEmail}</td></tr>`).join("");
+      const from=document.getElementById("tx-from").value,to=document.getElementById("tx-to").value,mName=document.getElementById("tx-model").value,q=document.getElementById("tx-search").value.trim().toLowerCase();
+      document.getElementById("tx-tbody").innerHTML=state.transactions.filter(t=>(!from||t.date>=from)&&(!to||t.date<=to)&&(!mName||t.modelName===mName)&&(!q||`${t.batchNo||""} ${t.bomName||""} ${t.bomCode||""}`.toLowerCase().includes(q))).map(t=>`<tr><td class="p-2.5">${t.date}</td><td class="p-2.5"><span class="bg-slate-800 px-2 py-0.5 rounded text-[10px] font-bold">${t.type}</span></td><td class="p-2.5">${t.modelName?`${t.modelName} | ${t.color} | <b>${t.batchNo}</b>`:"-"}</td><td class="p-2.5">${t.bomName?`${t.bomCode} - ${t.bomName}`:(t.note||"-")}</td><td class="p-2.5 font-bold">${t.qty}</td><td class="p-2.5 text-slate-400">${t.userName||t.userEmail}</td></tr>`).join("");
+    };
+
+    window.onMrModelChange = () => {
+      const m = document.getElementById("mr-model").value;
+      const bNos = [...new Set(state.batches.filter(b => !m || b.modelName === m).map(b => b.batchNo))];
+      document.getElementById("mr-batch").innerHTML = '<option value="">All Batches</option>' + bNos.map(n => `<option value="${n}">${n}</option>`).join("");
+      onMrBatchChange();
+    };
+    window.onMrBatchChange = () => {
+      const m = document.getElementById("mr-model").value, bNo = document.getElementById("mr-batch").value;
+      const cols = [...new Set(state.batches.filter(b => (!m || b.modelName === m) && (!bNo || b.batchNo === bNo)).map(b => b.color))];
+      document.getElementById("mr-color").innerHTML = '<option value="">All Colors</option>' + cols.map(c => `<option value="${c}">${c}</option>`).join("");
+      renderMasterReport();
     };
     window.renderMasterReport = () => {
-      const from=document.getElementById("mr-from").value,to=document.getElementById("mr-to").value,mId=document.getElementById("mr-model").value,bQ=document.getElementById("mr-batch").value.trim().toLowerCase(),bomQ=document.getElementById("mr-bom").value.trim().toLowerCase();
-      document.getElementById("mr-batch-tbody").innerHTML=state.batches.filter(b=>(!mId||b.modelId===mId)&&(!bQ||(b.batchNo||"").toLowerCase().includes(bQ))).map(b=>`<tr><td class="p-2">${b.modelName}</td><td class="p-2">${b.color}</td><td class="p-2 font-bold">${b.batchNo}</td><td class="p-2">${b.dispatchedQty}</td><td class="p-2 text-emerald-400">${b.sfgReceivedQty}</td><td class="p-2 text-amber-400">${(b.dispatchedQty||0)-(b.sfgReceivedQty||0)}</td><td class="p-2">${b.packingSentQty}</td><td class="p-2 font-bold text-emerald-400">${(b.sfgReceivedQty||0)-(b.packingSentQty||0)}</td></tr>`).join("");
+      const from=document.getElementById("mr-from").value,to=document.getElementById("mr-to").value,mName=document.getElementById("mr-model").value,bNo=document.getElementById("mr-batch").value,col=document.getElementById("mr-color").value,bomQ=document.getElementById("mr-bom").value.trim().toLowerCase();
+      document.getElementById("mr-batch-tbody").innerHTML=state.batches.filter(b=>(!mName||b.modelName===mName)&&(!bNo||b.batchNo===bNo)&&(!col||b.color===col)).map(b=>`<tr><td class="p-2">${b.modelName}</td><td class="p-2 font-bold">${b.batchNo}</td><td class="p-2">${b.color}</td><td class="p-2">${b.dispatchedQty}</td><td class="p-2 text-emerald-400">${b.sfgReceivedQty}</td><td class="p-2 text-amber-400">${(b.dispatchedQty||0)-(b.sfgReceivedQty||0)}</td><td class="p-2">${b.packingSentQty}</td><td class="p-2 font-bold text-emerald-400">${(b.sfgReceivedQty||0)-(b.packingSentQty||0)}</td></tr>`).join("");
       const batchMap=new Map(state.batches.map(b=>[b.id,b])), stats={};
       state.bomItems.forEach(b=>{stats[b.id]={code:b.code,name:b.name,received:0,prodIssue:0,sfgUsed:0,reworkIssue:0,goodRet:0,prodRetAll:0,reworkRetAll:0,faulty:0,wastage:0,serviceSent:0,inHandGood:b.goodStock||0,inHandFaulty:b.faultyStock||0};});
-      const isBF=Boolean(mId||bQ);
+      const isBF=Boolean(mName||bNo||col);
       for(const t of state.transactions){
         if((from&&t.date<from)||(to&&t.date>to)) continue;
-        const mB=(!mId||t.modelId===mId)&&(!bQ||(t.batchNo||"").toLowerCase().includes(bQ));
+        const mB=(!mName||t.modelName===mName)&&(!bNo||t.batchNo===bNo)&&(!col||t.color===col);
         if(t.type==="BOM_RECEIVE"&&(!isBF||mB)&&stats[t.bomId]) stats[t.bomId].received+=t.qty;
         else if(t.type==="STORE_FAULTY"&&!isBF&&stats[t.bomId]) stats[t.bomId].faulty+=t.qty;
         else if(t.type==="STORE_WASTAGE"&&!isBF&&stats[t.bomId]) stats[t.bomId].wastage+=t.qty;
