@@ -57,8 +57,8 @@
       <div class="flex items-center gap-2">
         <span id="sync-status-badge" class="hidden md:inline text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg"></span>
         <span id="user-name-badge" class="hidden xl:inline text-xs text-slate-400"></span>
-        <button onclick="syncAll(true)" class="bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-semibold" title="Sync Data"><i class="fa-solid fa-rotate mr-1"></i>Sync</button>
-        <button onclick="window.location.reload()" class="bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/30 px-2.5 py-1.5 rounded-lg text-xs font-bold transition" title="Refresh Page"><i class="fa-solid fa-arrows-rotate mr-1"></i>Refresh</button>
+        <button onclick="syncAll(true)" class="bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-semibold"><i class="fa-solid fa-rotate mr-1"></i>Sync</button>
+        <button onclick="window.location.reload()" class="bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/30 px-2.5 py-1.5 rounded-lg text-xs font-bold transition"><i class="fa-solid fa-arrows-rotate mr-1"></i>Refresh</button>
         <button id="logout-btn" class="bg-red-600/15 hover:bg-red-600 text-red-400 hover:text-white border border-red-600/30 px-2.5 py-1.5 rounded-lg text-xs font-bold transition">Logout</button>
       </div>
     </header>
@@ -681,9 +681,18 @@
       const mName = document.getElementById("pd-model").value, targets = getPdColorTargets(), q = document.getElementById("pd-bom-search").value.trim().toLowerCase(), tb = document.getElementById("pd-preview-tbody");
       if (!mName || !targets.length) { tb.innerHTML = `<tr><td colspan="4" class="p-3 text-center text-slate-500">Model, Color ও Qty দিন</td></tr>`; return; }
       const totalNeed = {};
-      for (const tg of targets) { const rcp = findRecipe(mName, tg.color); if (!rcp?.items?.length) continue; for (const it of rcp.items) { if (!totalNeed[it.bomId]) totalNeed[it.bomId] = { bomCode: it.bomCode, bomName: it.bomName, need: 0 }; totalNeed[it.bomId].need += it.usageQty * tg.qty; } }
+      for (const tg of targets) {
+        const rcp = findRecipe(mName, tg.color); if (!rcp?.items?.length) continue;
+        for (const it of rcp.items) {
+          if (!totalNeed[it.bomId]) totalNeed[it.bomId] = { bomId: it.bomId, bomCode: it.bomCode, bomName: it.bomName, need: 0 };
+          totalNeed[it.bomId].need += it.usageQty * tg.qty;
+        }
+      }
       const list = Object.values(totalNeed).filter(it => !q || `${it.bomCode} ${it.bomName}`.toLowerCase().includes(q));
-      tb.innerHTML = list.length ? list.map(it => { const b = state.bomItems.find(x => x.code === it.bomCode) || { goodStock: 0 }, ok = (b.goodStock || 0) >= it.need; return `<tr><td class="p-2">${it.bomCode} - ${it.bomName}</td><td class="p-2 font-bold">${it.need}</td><td class="p-2">${b.goodStock||0}</td><td class="p-2">${ok?'<span class="text-emerald-400 font-bold">OK</span>':'<span class="text-red-400 font-bold">Short</span>'}</td></tr>`; }).join("") : `<tr><td colspan="4" class="p-3 text-center text-slate-500">Recipe পাওয়া যায়নি</td></tr>`;
+      tb.innerHTML = list.length ? list.map(it => {
+        const b = state.bomItems.find(x => x.id === it.bomId) || { goodStock: 0 }, ok = (b.goodStock || 0) >= it.need;
+        return `<tr><td class="p-2">${it.bomCode} - ${it.bomName}</td><td class="p-2 font-bold">${it.need}</td><td class="p-2">${b.goodStock||0}</td><td class="p-2">${ok?'<span class="text-emerald-400 font-bold">OK</span>':'<span class="text-red-400 font-bold">Short</span>'}</td></tr>`;
+      }).join("") : `<tr><td colspan="4" class="p-3 text-center text-slate-500">Recipe পাওয়া যায়নি</td></tr>`;
     };
     document.getElementById("pd-form").addEventListener("submit", async (e) => {
       e.preventDefault(); const date = document.getElementById("pd-date").value, modelName = document.getElementById("pd-model").value, batchNo = document.getElementById("pd-batch").value.trim(), note = document.getElementById("pd-note").value.trim(), targets = getPdColorTargets();
