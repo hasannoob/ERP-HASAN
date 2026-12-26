@@ -54,6 +54,7 @@
       </div>
       <div class="flex items-center gap-2">
         <span id="sync-status-badge" class="hidden md:inline text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg"></span>
+        <a id="admin-link-btn" href="admin.html" class="hidden bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/30 px-2.5 py-1.5 rounded-lg text-xs font-bold transition"><i class="fa-solid fa-shield-halved mr-1"></i>Admin</a>
         <span id="user-name-badge" class="hidden xl:inline text-xs text-slate-400"></span>
         <button onclick="syncAll(true)" class="bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-semibold"><i class="fa-solid fa-rotate mr-1"></i>Sync</button>
         <button onclick="window.location.reload()" class="bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/30 px-2.5 py-1.5 rounded-lg text-xs font-bold transition"><i class="fa-solid fa-arrows-rotate mr-1"></i>Refresh</button>
@@ -89,10 +90,10 @@
       <main class="flex-1 p-5 overflow-x-hidden space-y-5">
         <div id="no-perm-msg" class="hidden bg-amber-500/10 border border-amber-500/30 text-amber-300 p-6 rounded-2xl text-center">আপনাকে এখনো কোনো সেকশনের Access দেওয়া হয়নি।</div>
 
-        <!-- 1. DASHBOARD -->
+        <!-- 1. DASHBOARD (WITH COLOR TARGET, FAIL % & ONE-BY-ONE FAILURE HIGHLIGHT) -->
         <section id="tab-dashboard" class="tab-view space-y-5">
           <div class="bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/60 border border-slate-800 rounded-2xl p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-            <div><h2 class="text-lg font-black text-white">Factory Live Control Dashboard</h2><p class="text-xs text-slate-400">সব মডেলের BOM স্টক, প্রোডাকশন WIP, Good/Bad SFG এবং প্যাকিংয়ের লাইভ গ্রাফ ও স্ট্যাটাস।</p></div>
+            <div><h2 class="text-lg font-black text-white">Factory Live Control Dashboard</h2><p class="text-xs text-slate-400">কালার-ওয়াইজ টার্গেট, কত % ফেল করছে ও কী কারণে ফেল করছে তার লাইভ রিপোর্ট।</p></div>
             <div class="flex flex-wrap gap-2">
               <button onclick="goTab('tab-receive')" class="bg-blue-600/20 hover:bg-blue-600/40 text-blue-300 border border-blue-500/30 px-3 py-1.5 rounded-xl text-xs font-bold">+ BOM Receive</button>
               <button onclick="goTab('tab-dispatch')" class="bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30 px-3 py-1.5 rounded-xl text-xs font-bold">+ Prod Dispatch</button>
@@ -111,6 +112,24 @@
             <div class="bg-slate-900 border border-amber-500/30 p-4 rounded-2xl flex items-center justify-between"><div><div class="text-[11px] text-slate-400">In-Hand Bad SFG</div><div id="st-badsfg" class="text-2xl font-black text-amber-400 mt-1">0</div></div><div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-bug"></i></div></div>
             <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-center justify-between"><div><div class="text-[11px] text-slate-400">True Production WIP</div><div id="st-wip" class="text-2xl font-black text-cyan-400 mt-1">0</div></div><div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center"><i class="fa-solid fa-gears"></i></div></div>
             <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex items-center justify-between"><div><div class="text-[11px] text-slate-400">Net Packing Sent</div><div id="st-pack" class="text-2xl font-black text-indigo-400 mt-1">0</div></div><div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center"><i class="fa-solid fa-box-archive"></i></div></div>
+          </div>
+
+          <!-- COLOR-WISE TARGET, FAIL % & FAILURE REASONS HIGHLIGHT BOARD -->
+          <div class="bg-slate-900 border border-rose-500/30 rounded-2xl p-4 space-y-3 overflow-x-auto">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+              <h3 class="font-bold text-white"><i class="fa-solid fa-bullseye text-emerald-400 mr-1.5"></i>Color-wise Target, Fail % & Failure Reasons (One-by-One Highlight)</h3>
+              <select id="dash-tf-model" onchange="renderTargetFailBoard()" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs"><option value="">All Models</option></select>
+            </div>
+            <table class="w-full text-left text-xs whitespace-nowrap">
+              <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="p-2.5">Model</th><th class="p-2.5">Color</th><th class="p-2.5">Target</th><th class="p-2.5">Dispatched</th>
+                  <th class="p-2.5">Target Left</th><th class="p-2.5 text-emerald-400">Good SFG (%)</th><th class="p-2.5 text-rose-400">Failed (Fail %)</th>
+                  <th class="p-2.5 text-amber-400">কী কী ফেল করছে (One-by-One Highlight)</th>
+                </tr>
+              </thead>
+              <tbody id="dash-target-fail-tbody" class="divide-y divide-slate-800/60"></tbody>
+            </table>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -143,7 +162,7 @@
           </div>
         </section>
 
-        <!-- 3. MASTER REPORT (WITH NET PROD ISSUE & TRUE WIP) -->
+        <!-- 3. MASTER REPORT -->
         <section id="tab-master-report" class="tab-view hidden space-y-5">
           <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 grid grid-cols-2 md:grid-cols-7 gap-2.5 items-end">
             <div><label class="text-[11px] text-slate-400 block mb-1">From Date</label><input type="date" id="mr-from" onchange="renderMasterReport()" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs" /></div>
@@ -226,7 +245,7 @@
           </div>
         </section>
 
-        <!-- 6. PRODUCTION DISPATCH -->
+        <!-- 6. PRODUCTION DISPATCH (WITH COLOR TARGET HARD BARRIER) -->
         <section id="tab-dispatch" class="tab-view hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5">
             <h3 class="font-bold text-blue-400 mb-3">Production Material Dispatch</h3>
@@ -234,9 +253,10 @@
               <div><label class="text-xs text-slate-400 block mb-1">Date</label><input type="date" id="pd-date" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
               <div><label class="text-xs text-slate-400 block mb-1">Model</label><select id="pd-model" onchange="onPdModelChange()" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select></div>
               <div><label class="text-xs text-slate-400 block mb-1">Color (একটি বা ALL Colors)</label><select id="pd-color" onchange="onPdColorChange()" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs"></select></div>
+              <div id="pd-target-info" class="text-xs font-bold text-emerald-400"></div>
               <div><label class="text-xs text-slate-400 block mb-1">Batch No</label><input type="text" id="pd-batch" placeholder="BATCH-001" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
               <div><label class="text-xs text-slate-400 block mb-1">Phone Qty</label><input type="number" id="pd-qty" oninput="onPdQtyInput()" min="1" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
-              <div id="pd-all-colors-box" class="hidden bg-slate-950 border border-blue-500/30 rounded-xl p-3 space-y-2"><div class="text-[11px] font-bold text-blue-400">সব কালারের Qty (এডিটযোগ্য):</div><div id="pd-color-qtys" class="grid grid-cols-2 gap-2"></div></div>
+              <div id="pd-all-colors-box" class="hidden bg-slate-950 border border-blue-500/30 rounded-xl p-3 space-y-2"><div class="text-[11px] font-bold text-blue-400">সব কালারের Qty (টার্গেট লিমিটসহ):</div><div id="pd-color-qtys" class="grid grid-cols-2 gap-2"></div></div>
               <div><label class="text-xs text-slate-400 block mb-1">Note</label><input type="text" id="pd-note" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs" /></div>
               <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 py-2.5 rounded-xl font-bold text-xs">Confirm Dispatch & Deduct BOM</button>
             </form>
@@ -425,18 +445,12 @@
 
     function findBomItem(it, modelName = "") {
       if (!it) return null;
-      let b = state.bomItems.find(x => x.id === it.bomId);
-      if (b) return b;
+      let b = state.bomItems.find(x => x.id === it.bomId); if (b) return b;
       const mLow = (modelName || "").trim().toLowerCase(), nLow = (it.bomName || "").trim().toLowerCase(), cLow = (it.bomCode || "").trim().toLowerCase();
-      if (mLow) {
-        b = state.bomItems.find(x => (x.name || "").trim().toLowerCase() === nLow && (x.code || "").trim().toLowerCase() === cLow && (!x.modelName || x.modelName === "__COMMON__" || x.modelName.toLowerCase() === mLow));
-        if (b) return b;
-      }
-      return state.bomItems.find(x => (x.name || "").trim().toLowerCase() === nLow && (x.code || "").trim().toLowerCase() === cLow)
-          || state.bomItems.find(x => (x.name || "").trim().toLowerCase() === nLow) || null;
+      if (mLow) { b = state.bomItems.find(x => (x.name || "").trim().toLowerCase() === nLow && (x.code || "").trim().toLowerCase() === cLow && (!x.modelName || x.modelName === "__COMMON__" || x.modelName.toLowerCase() === mLow)); if (b) return b; }
+      return state.bomItems.find(x => (x.name || "").trim().toLowerCase() === nLow && (x.code || "").trim().toLowerCase() === cLow) || state.bomItems.find(x => (x.name || "").trim().toLowerCase() === nLow) || null;
     }
 
-    // TRUE BOM-LIMITED CAPACITY & WIP CALCULATOR (HARD BARRIER)
     function getBatchTrueWip(b) {
       if (!b) return 0;
       const done = (b.sfgReceivedQty || 0) + (b.badSfgFromProd || 0);
@@ -451,14 +465,16 @@
       }
       return minRem === Infinity ? 0 : minRem;
     }
-    function getBatchMaxTotalSfg(b) {
-      return b ? (b.sfgReceivedQty || 0) + (b.badSfgFromProd || 0) + getBatchTrueWip(b) : 0;
+    function getBatchMaxTotalSfg(b) { return b ? (b.sfgReceivedQty || 0) + (b.badSfgFromProd || 0) + getBatchTrueWip(b) : 0; }
+    function getColorTarget(modelName, color) {
+      const m = state.models.find(x => x.modelName === modelName && x.colorTargets?.[color] !== undefined);
+      return Number(m?.colorTargets?.[color] || 0);
+    }
+    function getColorNetDispatched(modelName, color) {
+      return state.batches.filter(b => b.modelName === modelName && b.color === color).reduce((a, b) => a + getBatchMaxTotalSfg(b), 0);
     }
 
-    function setLoading(show, text = "Saving... অনুগ্রহ করে অপেক্ষা করুন") {
-      isBusy = show; document.getElementById("loading-text").textContent = text;
-      document.getElementById("loading-overlay").classList.toggle("hidden", !show);
-    }
+    function setLoading(show, text = "Saving... অনুগ্রহ করে অপেক্ষা করুন") { isBusy = show; document.getElementById("loading-text").textContent = text; document.getElementById("loading-overlay").classList.toggle("hidden", !show); }
     function toast(msg, ok = true) {
       const el = document.getElementById("toast-msg");
       el.innerHTML = ok ? `<i class="fa-solid fa-circle-check text-base"></i><span>${msg}</span>` : `<i class="fa-solid fa-circle-exclamation text-base"></i><span>${msg}</span>`;
@@ -500,6 +516,7 @@
 
     function applyPermissions() {
       const isAdmin = state.user.role === "admin", perms = state.user.permissions || {}; let firstBtn = null;
+      document.getElementById("admin-link-btn").classList.toggle("hidden", !isAdmin);
       document.querySelectorAll(".tab-btn[data-perm]").forEach(btn => { const ok = isAdmin || perms[btn.dataset.perm] !== false; btn.classList.toggle("hidden", !ok); if (ok && !firstBtn) firstBtn = btn; });
       if (firstBtn) { document.getElementById("no-perm-msg").classList.add("hidden"); firstBtn.click(); }
       else { document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden")); document.getElementById("no-perm-msg").classList.remove("hidden"); }
@@ -530,20 +547,9 @@
     }
     ["rcv-bom", "sfw-bom"].forEach(id => document.getElementById(`${id}-search`)?.addEventListener("input", e => fillBomSelect(id, e.target.value)));
 
-    function showSfgBatchInfo(b) {
-      const trueWip = b ? getBatchTrueWip(b) : 0, maxSfg = b ? getBatchMaxTotalSfg(b) : 0;
-      document.getElementById("sfg-info").textContent = b ? `Gross Disp: ${b.dispatchedQty} | Max Possible SFG (BOM অনুযায়ী): ${maxSfg} | Good SFG: ${b.sfgReceivedQty} | True WIP Remaining: ${trueWip}` : "";
-    }
-    function showPkBatchInfo(b) {
-      const inH = b ? (b.sfgReceivedQty||0)+(b.badSfgReturnedGood||0)-(b.packingSentQty||0) : 0;
-      document.getElementById("pk-info").textContent = b ? `Total Good SFG: ${(b.sfgReceivedQty||0)+(b.badSfgReturnedGood||0)} | Packing Sent: ${b.packingSentQty} | In-Hand Good SFG: ${inH}` : "";
-    }
-    function showBadSfgInfo(bParam) {
-      const b = bParam || state.batches.find(x => x.id === document.getElementById("bsfg-batch").value), src = document.getElementById("bsfg-src").value;
-      if (!b) { document.getElementById("bsfg-info").textContent = ""; return; }
-      const trueWip = getBatchTrueWip(b), netPack = (b.packingSentQty||0)-(b.badSfgFromPack||0);
-      document.getElementById("bsfg-info").textContent = src === "PROD" ? `Available Prod WIP (BOM অনুযায়ী): ${trueWip} Pcs` : `Available at Packing Line: ${netPack} Pcs`;
-    }
+    function showSfgBatchInfo(b) { const trueWip = b ? getBatchTrueWip(b) : 0, maxSfg = b ? getBatchMaxTotalSfg(b) : 0; document.getElementById("sfg-info").textContent = b ? `Gross Disp: ${b.dispatchedQty} | Max SFG Possible: ${maxSfg} | Good SFG: ${b.sfgReceivedQty} | True WIP: ${trueWip}` : ""; }
+    function showPkBatchInfo(b) { const inH = b ? (b.sfgReceivedQty||0)+(b.badSfgReturnedGood||0)-(b.packingSentQty||0) : 0; document.getElementById("pk-info").textContent = b ? `Total Good SFG: ${(b.sfgReceivedQty||0)+(b.badSfgReturnedGood||0)} | Packing Sent: ${b.packingSentQty} | In-Hand Good SFG: ${inH}` : ""; }
+    function showBadSfgInfo(bParam) { const b = bParam || state.batches.find(x => x.id === document.getElementById("bsfg-batch").value), src = document.getElementById("bsfg-src").value; if (!b) { document.getElementById("bsfg-info").textContent = ""; return; } const trueWip = getBatchTrueWip(b), netPack = (b.packingSentQty||0)-(b.badSfgFromPack||0); document.getElementById("bsfg-info").textContent = src === "PROD" ? `Available Prod WIP (BOM অনুযায়ী): ${trueWip} Pcs` : `Available at Packing Line: ${netPack} Pcs`; }
     window.showBadSfgInfo = showBadSfgInfo;
     function showBadSfgRetInfo(b) { const badH = b ? (b.badSfgFromProd||0)+(b.badSfgFromPack||0)-(b.badSfgReturnedGood||0) : 0; document.getElementById("bsfgr-info").textContent = b ? `In-Hand Bad SFG: ${badH} Pcs` : ""; }
     function renderProdReturnChecklist(b) {
@@ -603,7 +609,7 @@
         state.transactions = tS.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
 
         document.getElementById("sync-status-badge").textContent = `BOM: ${state.bomItems.length} | Model: ${state.models.length} | Batch: ${state.batches.length}`;
-        populateDropdowns(); renderDashboard(); renderSfgStockSheet(); renderMasterReport(); renderHistoryTable();
+        populateDropdowns(); renderDashboard(); renderTargetFailBoard(); renderSfgStockSheet(); renderMasterReport(); renderHistoryTable();
         renderSfgTable(); renderBadSfgReport(); renderReworkSummary(); renderServiceChecklist(); renderServiceHistory(); renderReworkIssueChecklist(null); renderPdPreview();
         if (showNotify) { setLoading(false); toast("Sync Successful! সর্বশেষ ডাটা লোড হয়েছে।", true); }
       } catch (err) { if (showNotify) setLoading(false); toast("User Sync Error: " + err.message, false); }
@@ -624,7 +630,7 @@
       document.getElementById("srv-model").innerHTML = '<option value="">All / Optional</option>' + batchModNames.map(n => `<option value="${n}">${n}</option>`).join("");
       const allModFilter = '<option value="">All Models</option>' + uniqModNames.map(n => `<option value="${n}">${n}</option>`).join("");
       document.getElementById("mr-model").innerHTML = allModFilter; document.getElementById("sfgs-model").innerHTML = allModFilter;
-      document.getElementById("bsfg-rep-model").innerHTML = allModFilter; document.getElementById("tx-model").innerHTML = allModFilter;
+      document.getElementById("bsfg-rep-model").innerHTML = allModFilter; document.getElementById("tx-model").innerHTML = allModFilter; document.getElementById("dash-tf-model").innerHTML = allModFilter;
       onMrModelChange(); onSfgStockModelChange();
     }
 
@@ -636,10 +642,7 @@
     window.renderAutoRcvTable = () => {
       const mName = document.getElementById("arcv-model").value, rcp = findRecipe(mName, document.getElementById("arcv-color").value), qty = Number(document.getElementById("arcv-qty").value || 0), tb = document.getElementById("arcv-tbody");
       if (!rcp?.items?.length) { tb.innerHTML = `<tr><td colspan="5" class="p-3 text-center text-slate-500">Recipe পাওয়া যায়নি</td></tr>`; return; }
-      tb.innerHTML = rcp.items.map(it => {
-        const b = findBomItem(it, mName), bid = b?.id || it.bomId;
-        return `<tr class="arcv-row" data-text="${it.bomCode} ${it.bomName}"><td class="p-2">${b?.code || it.bomCode}</td><td class="p-2 font-semibold">${b?.name || it.bomName}</td><td class="p-2">${it.usageQty}</td><td class="p-2 text-blue-400 font-bold">${b ? (b.goodStock||0) : '<span class="text-red-400">Not Found</span>'}</td><td class="p-2"><input type="number" min="0" value="${qty>0?it.usageQty*qty:0}" data-bomid="${bid}" class="arcv-inp w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1 text-xs font-bold text-emerald-300" /></td></tr>`;
-      }).join("");
+      tb.innerHTML = rcp.items.map(it => { const b = findBomItem(it, mName), bid = b?.id || it.bomId; return `<tr class="arcv-row" data-text="${it.bomCode} ${it.bomName}"><td class="p-2">${b?.code || it.bomCode}</td><td class="p-2 font-semibold">${b?.name || it.bomName}</td><td class="p-2">${it.usageQty}</td><td class="p-2 text-blue-400 font-bold">${b ? (b.goodStock||0) : '<span class="text-red-400">Not Found</span>'}</td><td class="p-2"><input type="number" min="0" value="${qty>0?it.usageQty*qty:0}" data-bomid="${bid}" class="arcv-inp w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1 text-xs font-bold text-emerald-300" /></td></tr>`; }).join("");
       window.filterTableRows("#arcv-tbody .arcv-row", document.getElementById("arcv-bom-filter").value);
     };
     window.submitAutoReceive = async () => {
@@ -651,42 +654,42 @@
           const reads = []; for (const e of entries) { const ref = doc(db, "bom_items", e.bomId), s = await t.get(ref); if (s.exists()) reads.push({ ref, data: s.data(), qty: e.qty, bomId: e.bomId }); }
           if (!reads.length) throw new Error("কোনো BOM ডকুমেন্ট পাওয়া যায়নি!");
           for (const r of reads) { t.update(r.ref, { goodStock: (r.data.goodStock || 0) + r.qty }); t.set(doc(collection(db, "transactions")), { date, type: "BOM_RECEIVE", modelId: mod?.id||"", modelName, color, batchNo, bomId: r.bomId, bomCode: r.data.code, bomName: r.data.name, qty: r.qty, note: note || `Auto Receive (${modelName} ${color})`, userEmail: state.user.email, userName: state.user.name, createdAt: serverTimestamp() }); }
-        });
-        document.getElementById("arcv-qty").value = ""; document.getElementById("arcv-note").value = ""; renderAutoRcvTable(); await syncAll(false);
+        }); document.getElementById("arcv-qty").value = ""; document.getElementById("arcv-note").value = ""; renderAutoRcvTable(); await syncAll(false);
       }, `Update Successful! ${entries.length} টি BOM রিসিভ হয়েছে।`);
     };
 
     document.getElementById("rcv-form").addEventListener("submit", async (e) => {
       e.preventDefault(); const date=document.getElementById("rcv-date").value, bomId=document.getElementById("rcv-bom").value, qty=Number(document.getElementById("rcv-qty").value), note=document.getElementById("rcv-note").value.trim();
-      await runWithLoader(async () => {
-        await runTransaction(db, async (t) => { const ref=doc(db,"bom_items",bomId), b=(await t.get(ref)).data(); t.update(ref,{goodStock:(b.goodStock||0)+qty}); t.set(doc(collection(db,"transactions")),{date,type:"BOM_RECEIVE",bomId,bomCode:b.code,bomName:b.name,qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()}); });
-        e.target.reset(); document.getElementById("rcv-date").value=date; await syncAll(false);
-      }, "Update Successful! BOM রিসিভ হয়েছে।");
+      await runWithLoader(async () => { await runTransaction(db, async (t) => { const ref=doc(db,"bom_items",bomId), b=(await t.get(ref)).data(); t.update(ref,{goodStock:(b.goodStock||0)+qty}); t.set(doc(collection(db,"transactions")),{date,type:"BOM_RECEIVE",bomId,bomCode:b.code,bomName:b.name,qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()}); }); e.target.reset(); document.getElementById("rcv-date").value=date; await syncAll(false); }, "Update Successful! BOM রিসিভ হয়েছে।");
     });
     window.dlRcvTemplate = () => { const ws=XLSX.utils.json_to_sheet([{code:"PCBA-01",qty:500,note:"Challan-01"}]); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,"Receive"); XLSX.writeFile(wb,"BOM_Receive_Template.xlsx"); };
     window.uploadBulkReceive = async () => {
-      const date=document.getElementById("brcv-date").value||new Date().toISOString().split("T")[0], f=document.getElementById("brcv-file").files[0]; if(!f)return toast("ফাইল দিন",false);
-      let c=0;
-      await runWithLoader(async () => {
-        const wb=XLSX.read(await f.arrayBuffer()), rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-        for(const r of rows){ const bom=state.bomItems.find(b=>b.code.toLowerCase()===String(r.code||"").trim().toLowerCase()), qty=Number(r.qty||0); if(!bom||qty<=0)continue; await runTransaction(db,async(t)=>{const ref=doc(db,"bom_items",bom.id),s=await t.get(ref);t.update(ref,{goodStock:(s.data().goodStock||0)+qty});t.set(doc(collection(db,"transactions")),{date,type:"BOM_RECEIVE",bomId:bom.id,bomCode:bom.code,bomName:bom.name,qty,note:String(r.note||"Bulk"),userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()});}); c++; }
-        document.getElementById("brcv-file").value=""; await syncAll(false);
-      }, `Update Successful! ${c} টি BOM আপলোড হয়েছে।`);
+      const date=document.getElementById("brcv-date").value||new Date().toISOString().split("T")[0], f=document.getElementById("brcv-file").files[0]; if(!f)return toast("ফাইল দিন",false); let c=0;
+      await runWithLoader(async () => { const wb=XLSX.read(await f.arrayBuffer()), rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]); for(const r of rows){ const bom=state.bomItems.find(b=>b.code.toLowerCase()===String(r.code||"").trim().toLowerCase()), qty=Number(r.qty||0); if(!bom||qty<=0)continue; await runTransaction(db,async(t)=>{const ref=doc(db,"bom_items",bom.id),s=await t.get(ref);t.update(ref,{goodStock:(s.data().goodStock||0)+qty});t.set(doc(collection(db,"transactions")),{date,type:"BOM_RECEIVE",bomId:bom.id,bomCode:bom.code,bomName:bom.name,qty,note:String(r.note||"Bulk"),userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()});}); c++; } document.getElementById("brcv-file").value=""; await syncAll(false); }, `Update Successful! ${c} টি BOM আপলোড হয়েছে।`);
     };
     document.getElementById("sfw-form").addEventListener("submit", async (e) => {
       e.preventDefault(); const date=document.getElementById("sfw-date").value, type=document.getElementById("sfw-type").value, bomId=document.getElementById("sfw-bom").value, qty=Number(document.getElementById("sfw-qty").value), note=document.getElementById("sfw-note").value.trim();
-      await runWithLoader(async () => {
-        await runTransaction(db, async (t) => { const ref=doc(db,"bom_items",bomId), b=(await t.get(ref)).data(); if((b.goodStock||0)<qty) throw new Error("Good Stock-এ পর্যাপ্ত মাল নেই!"); const upd={goodStock:b.goodStock-qty}; if(type==="STORE_FAULTY") upd.faultyStock=(b.faultyStock||0)+qty; else upd.wastageQty=(b.wastageQty||0)+qty; t.update(ref,upd); t.set(doc(collection(db,"transactions")),{date,type,bomId,bomCode:b.code,bomName:b.name,qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()}); });
-        e.target.reset(); document.getElementById("sfw-date").value=date; await syncAll(false);
-      }, "Update Successful! ট্রান্সফার সম্পন্ন হয়েছে।");
+      await runWithLoader(async () => { await runTransaction(db, async (t) => { const ref=doc(db,"bom_items",bomId), b=(await t.get(ref)).data(); if((b.goodStock||0)<qty) throw new Error("Good Stock-এ পর্যাপ্ত মাল নেই!"); const upd={goodStock:b.goodStock-qty}; if(type==="STORE_FAULTY") upd.faultyStock=(b.faultyStock||0)+qty; else upd.wastageQty=(b.wastageQty||0)+qty; t.update(ref,upd); t.set(doc(collection(db,"transactions")),{date,type,bomId,bomCode:b.code,bomName:b.name,qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()}); }); e.target.reset(); document.getElementById("sfw-date").value=date; await syncAll(false); }, "Update Successful! ট্রান্সফার সম্পন্ন হয়েছে।");
     });
 
-    // PRODUCTION DISPATCH
+    // PRODUCTION DISPATCH (WITH COLOR TARGET HARD BARRIER)
     window.onPdModelChange = () => { const cols = getColorsForModelName(document.getElementById("pd-model").value); document.getElementById("pd-color").innerHTML = cols.length ? '<option value="">-- Color --</option><option value="__ALL__">ALL Colors (সব কালার)</option>' + cols.map(c => `<option value="${c}">${c}</option>`).join("") : ""; onPdColorChange(); };
     window.onPdColorChange = () => {
-      const mName = document.getElementById("pd-model").value, sel = document.getElementById("pd-color").value, box = document.getElementById("pd-all-colors-box"), grid = document.getElementById("pd-color-qtys"), qty = Number(document.getElementById("pd-qty").value || 0);
-      if (sel === "__ALL__") { const cols = getColorsForModelName(mName); grid.innerHTML = cols.map(c => `<div><label class="text-[10px] text-slate-400 block">${c} Qty</label><input type="number" min="0" value="${qty}" data-color="${c}" oninput="renderPdPreview()" class="pd-col-qty w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs font-bold text-blue-300" /></div>`).join(""); box.classList.remove("hidden"); }
-      else { box.classList.add("hidden"); grid.innerHTML = ""; }
+      const mName = document.getElementById("pd-model").value, sel = document.getElementById("pd-color").value, box = document.getElementById("pd-all-colors-box"), grid = document.getElementById("pd-color-qtys"), qty = Number(document.getElementById("pd-qty").value || 0), info = document.getElementById("pd-target-info");
+      if (!mName || !sel) { info.textContent = ""; box.classList.add("hidden"); grid.innerHTML = ""; renderPdPreview(); return; }
+      if (sel === "__ALL__") {
+        info.textContent = "";
+        const cols = getColorsForModelName(mName);
+        grid.innerHTML = cols.map(c => {
+          const tgt = getColorTarget(mName, c), disp = getColorNetDispatched(mName, c), left = tgt > 0 ? Math.max(0, tgt - disp) : "∞";
+          return `<div><label class="text-[10px] text-slate-400 block">${c} <span class="text-emerald-400">(Left: ${left})</span></label><input type="number" min="0" value="${qty}" data-color="${c}" oninput="renderPdPreview()" class="pd-col-qty w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs font-bold text-blue-300" /></div>`;
+        }).join("");
+        box.classList.remove("hidden");
+      } else {
+        box.classList.add("hidden"); grid.innerHTML = "";
+        const tgt = getColorTarget(mName, sel), disp = getColorNetDispatched(mName, sel);
+        info.textContent = tgt > 0 ? `Target: ${tgt} | Dispatched: ${disp} | Remaining Target: ${Math.max(0, tgt - disp)} Pcs` : `Dispatched: ${disp} Pcs (Target Not Set)`;
+      }
       renderPdPreview();
     };
     window.onPdQtyInput = () => { const q = document.getElementById("pd-qty").value; document.querySelectorAll(".pd-col-qty").forEach(inp => inp.value = q); renderPdPreview(); };
@@ -699,33 +702,27 @@
       const mName = document.getElementById("pd-model").value, targets = getPdColorTargets(), q = document.getElementById("pd-bom-search").value.trim().toLowerCase(), tb = document.getElementById("pd-preview-tbody");
       if (!mName || !targets.length) { tb.innerHTML = `<tr><td colspan="7" class="p-3 text-center text-slate-500">Model, Color ও Qty দিন</td></tr>`; return; }
       const totalNeed = {};
-      for (const tg of targets) {
-        const rcp = findRecipe(mName, tg.color); if (!rcp?.items?.length) continue;
-        for (const it of rcp.items) {
-          const resolved = findBomItem(it, mName), key = resolved?.id || `${it.bomId}_${it.bomName}`;
-          if (!totalNeed[key]) totalNeed[key] = { bom: resolved, bomCode: resolved?.code || it.bomCode, bomName: resolved?.name || it.bomName, usageSet: new Set(), need: 0 };
-          totalNeed[key].usageSet.add(it.usageQty); totalNeed[key].need += it.usageQty * tg.qty;
-        }
-      }
+      for (const tg of targets) { const rcp = findRecipe(mName, tg.color); if (!rcp?.items?.length) continue; for (const it of rcp.items) { const resolved = findBomItem(it, mName), key = resolved?.id || `${it.bomId}_${it.bomName}`; if (!totalNeed[key]) totalNeed[key] = { bom: resolved, bomCode: resolved?.code || it.bomCode, bomName: resolved?.name || it.bomName, usageSet: new Set(), need: 0 }; totalNeed[key].usageSet.add(it.usageQty); totalNeed[key].need += it.usageQty * tg.qty; } }
       const list = Object.values(totalNeed).filter(it => !q || `${it.bomCode} ${it.bomName}`.toLowerCase().includes(q));
-      tb.innerHTML = list.length ? list.map(it => {
-        const b = it.bom, stockHtml = b ? `<span class="font-bold text-blue-400">${b.goodStock || 0}</span>` : `<span class="text-red-400 font-bold">Not Found</span>`, ok = b && (b.goodStock || 0) >= it.need;
-        return `<tr><td class="p-2 text-slate-300">${it.bomCode}</td><td class="p-2 font-semibold">${it.bomName}</td><td class="p-2 text-slate-400">${mName}</td><td class="p-2">${[...it.usageSet].join("/")}</td><td class="p-2 font-bold text-white">${it.need}</td><td class="p-2">${stockHtml}</td><td class="p-2">${!b ? '<span class="text-red-400 font-bold">Missing</span>' : (ok ? '<span class="text-emerald-400 font-bold">OK</span>' : '<span class="text-red-400 font-bold">Short</span>')}</td></tr>`;
-      }).join("") : `<tr><td colspan="7" class="p-3 text-center text-slate-500">Recipe পাওয়া যায়নি</td></tr>`;
+      tb.innerHTML = list.length ? list.map(it => { const b = it.bom, stockHtml = b ? `<span class="font-bold text-blue-400">${b.goodStock || 0}</span>` : `<span class="text-red-400 font-bold">Not Found</span>`, ok = b && (b.goodStock || 0) >= it.need; return `<tr><td class="p-2 text-slate-300">${it.bomCode}</td><td class="p-2 font-semibold">${it.bomName}</td><td class="p-2 text-slate-400">${mName}</td><td class="p-2">${[...it.usageSet].join("/")}</td><td class="p-2 font-bold text-white">${it.need}</td><td class="p-2">${stockHtml}</td><td class="p-2">${!b ? '<span class="text-red-400 font-bold">Missing</span>' : (ok ? '<span class="text-emerald-400 font-bold">OK</span>' : '<span class="text-red-400 font-bold">Short</span>')}</td></tr>`; }).join("") : `<tr><td colspan="7" class="p-3 text-center text-slate-500">Recipe পাওয়া যায়নি</td></tr>`;
     };
     document.getElementById("pd-form").addEventListener("submit", async (e) => {
       e.preventDefault(); const date = document.getElementById("pd-date").value, modelName = document.getElementById("pd-model").value, batchNo = document.getElementById("pd-batch").value.trim(), note = document.getElementById("pd-note").value.trim(), targets = getPdColorTargets();
       if (!targets.length) return toast("সঠিক Color ও Qty দিন!", false);
       const colorPlans = [], bomTotalNeed = {};
       for (const tg of targets) {
+        // HARD TARGET BARRIER CHECK!
+        const tgt = getColorTarget(modelName, tg.color);
+        if (tgt > 0) {
+          const alreadyDisp = getColorNetDispatched(modelName, tg.color);
+          if (alreadyDisp + tg.qty > tgt) {
+            return toast(`টার্গেট ব্যারিয়ার! ${modelName} (${tg.color})-এর টার্গেট ${tgt} Pcs, ইতিমধ্যে ${alreadyDisp} নেওয়া হয়েছে। সর্বোচ্চ ${Math.max(0, tgt - alreadyDisp)} Pcs নিতে পারবেন!`, false);
+          }
+        }
         const rcp = findRecipe(modelName, tg.color); if (!rcp?.items?.length) return toast(`${modelName} (${tg.color}) এর BOM Recipe নেই!`, false);
         const mod = state.models.find(m => m.id === rcp.modelId) || state.models.find(m => m.modelName === modelName), batchId = `${mod.id}_${tg.color}_${batchNo}`.replace(/[^a-zA-Z0-9_-]/g, "_");
         const resolvedItems = [];
-        for (const it of rcp.items) {
-          const resolved = findBomItem(it, modelName); if (!resolved) return toast(`BOM Master-এ "${it.bomCode} - ${it.bomName}" পাওয়া যায়নি!`, false);
-          resolvedItems.push({ bomId: resolved.id, bomCode: resolved.code, bomName: resolved.name, usageQty: it.usageQty });
-          bomTotalNeed[resolved.id] = (bomTotalNeed[resolved.id] || 0) + (it.usageQty * tg.qty);
-        }
+        for (const it of rcp.items) { const resolved = findBomItem(it, modelName); if (!resolved) return toast(`BOM Master-এ "${it.bomCode} - ${it.bomName}" পাওয়া যায়নি!`, false); resolvedItems.push({ bomId: resolved.id, bomCode: resolved.code, bomName: resolved.name, usageQty: it.usageQty }); bomTotalNeed[resolved.id] = (bomTotalNeed[resolved.id] || 0) + (it.usageQty * tg.qty); }
         colorPlans.push({ ...tg, items: resolvedItems, mod, batchId });
       }
       await runWithLoader(async () => {
@@ -745,62 +742,30 @@
       }, `Update Successful! ${colorPlans.length} টি কালারের Dispatch সম্পন্ন।`);
     });
 
-    // SFG RECEIVE (HARD BOM-LIMITED BARRIER!)
+    // SFG, PACKING, BAD SFG, RETURNS, REWORK, SERVICE (ALL HARD BARRIERS)
     document.getElementById("sfg-form").addEventListener("submit", async (e) => {
       e.preventDefault(); const date=document.getElementById("sfg-date").value, batchId=document.getElementById("sfg-batch").value, qty=Number(document.getElementById("sfg-qty").value), note=document.getElementById("sfg-note").value.trim();
-      await runWithLoader(async () => {
-        await runTransaction(db, async (t) => {
-          const ref=doc(db,"batches",batchId), bd=(await t.get(ref)).data();
-          const trueWip = getBatchTrueWip(bd);
-          if(qty > trueWip) throw new Error(`ব্যারিয়ার! BOM অনুযায়ী প্রোডাকশনে ম্যাটেরিয়াল বাকি আছে মাত্র ${trueWip} পিস ফোনের। এর বেশি SFG সম্ভব নয়!`);
-          t.update(ref,{sfgReceivedQty:(bd.sfgReceivedQty||0)+qty});
-          t.set(doc(collection(db,"transactions")),{date,type:"SFG_RECEIVE",batchId,modelId:bd.modelId,modelName:bd.modelName,color:bd.color,batchNo:bd.batchNo,qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()});
-        });
-        e.target.reset(); document.getElementById("sfg-date").value=date; await syncAll(false);
-      }, "Update Successful! SFG জমা হয়েছে।");
+      await runWithLoader(async () => { await runTransaction(db, async (t) => { const ref=doc(db,"batches",batchId), bd=(await t.get(ref)).data(), trueWip=getBatchTrueWip(bd); if(qty>trueWip) throw new Error(`ব্যারিয়ার! BOM অনুযায়ী প্রোডাকশনে ম্যাটেরিয়াল বাকি আছে মাত্র ${trueWip} পিস ফোনের!`); t.update(ref,{sfgReceivedQty:(bd.sfgReceivedQty||0)+qty}); t.set(doc(collection(db,"transactions")),{date,type:"SFG_RECEIVE",batchId,modelId:bd.modelId,modelName:bd.modelName,color:bd.color,batchNo:bd.batchNo,qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()}); }); e.target.reset(); document.getElementById("sfg-date").value=date; await syncAll(false); }, "Update Successful! SFG জমা হয়েছে।");
     });
-
-    // PACKING DISPATCH (HARD GOOD-SFG BARRIER!)
     document.getElementById("pk-form").addEventListener("submit", async (e) => {
       e.preventDefault(); const date=document.getElementById("pk-date").value, batchId=document.getElementById("pk-batch").value, qty=Number(document.getElementById("pk-qty").value), note=document.getElementById("pk-note").value.trim();
-      await runWithLoader(async () => {
-        await runTransaction(db, async (t) => { const ref=doc(db,"batches",batchId), bd=(await t.get(ref)).data(), inH=(bd.sfgReceivedQty||0)+(bd.badSfgReturnedGood||0)-(bd.packingSentQty||0); if(qty>inH) throw new Error(`ব্যারিয়ার! In-Hand Good SFG আছে মাত্র ${inH} Pcs!`); t.update(ref,{packingSentQty:(bd.packingSentQty||0)+qty}); t.set(doc(collection(db,"transactions")),{date,type:"PACKING_DISPATCH",batchId,modelId:bd.modelId,modelName:bd.modelName,color:bd.color,batchNo:bd.batchNo,qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()}); });
-        e.target.reset(); document.getElementById("pk-date").value=date; await syncAll(false);
-      }, "Update Successful! প্যাকিং লাইনে সেন্ড হয়েছে।");
+      await runWithLoader(async () => { await runTransaction(db, async (t) => { const ref=doc(db,"batches",batchId), bd=(await t.get(ref)).data(), inH=(bd.sfgReceivedQty||0)+(bd.badSfgReturnedGood||0)-(bd.packingSentQty||0); if(qty>inH) throw new Error(`ব্যারিয়ার! In-Hand Good SFG আছে মাত্র ${inH} Pcs!`); t.update(ref,{packingSentQty:(bd.packingSentQty||0)+qty}); t.set(doc(collection(db,"transactions")),{date,type:"PACKING_DISPATCH",batchId,modelId:bd.modelId,modelName:bd.modelName,color:bd.color,batchNo:bd.batchNo,qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()}); }); e.target.reset(); document.getElementById("pk-date").value=date; await syncAll(false); }, "Update Successful! প্যাকিং লাইনে সেন্ড হয়েছে।");
     });
-
-    // BAD SFG (HARD BOM-LIMITED WIP BARRIER!)
     document.getElementById("bsfg-form").addEventListener("submit", async (e) => {
       e.preventDefault(); const date=document.getElementById("bsfg-date").value, source=document.getElementById("bsfg-src").value, batchId=document.getElementById("bsfg-batch").value, qty=Number(document.getElementById("bsfg-qty").value), note=document.getElementById("bsfg-note").value.trim();
-      await runWithLoader(async () => {
-        await runTransaction(db, async (t) => {
-          const ref=doc(db,"batches",batchId), bd=(await t.get(ref)).data();
-          if (source === "PROD") { const trueWip=getBatchTrueWip(bd); if(qty>trueWip) throw new Error(`ব্যারিয়ার! BOM অনুযায়ী Production WIP বাকি আছে মাত্র ${trueWip} Pcs!`); t.update(ref,{badSfgFromProd:(bd.badSfgFromProd||0)+qty}); }
-          else { const netP=(bd.packingSentQty||0)-(bd.badSfgFromPack||0); if(qty>netP) throw new Error(`ব্যারিয়ার! Packing Line-এ আছে মাত্র ${netP} Pcs!`); t.update(ref,{badSfgFromPack:(bd.badSfgFromPack||0)+qty}); }
-          t.set(doc(collection(db,"transactions")),{date,type:"BAD_SFG",source,batchId,modelId:bd.modelId,modelName:bd.modelName,color:bd.color,batchNo:bd.batchNo,qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()});
-        }); e.target.reset(); document.getElementById("bsfg-date").value=date; await syncAll(false);
-      }, "Update Successful! Bad SFG স্টকে যোগ হয়েছে।");
+      await runWithLoader(async () => { await runTransaction(db, async (t) => { const ref=doc(db,"batches",batchId), bd=(await t.get(ref)).data(); if (source === "PROD") { const trueWip=getBatchTrueWip(bd); if(qty>trueWip) throw new Error(`ব্যারিয়ার! BOM অনুযায়ী Production WIP বাকি আছে মাত্র ${trueWip} Pcs!`); t.update(ref,{badSfgFromProd:(bd.badSfgFromProd||0)+qty}); } else { const netP=(bd.packingSentQty||0)-(bd.badSfgFromPack||0); if(qty>netP) throw new Error(`ব্যারিয়ার! Packing Line-এ আছে মাত্র ${netP} Pcs!`); t.update(ref,{badSfgFromPack:(bd.badSfgFromPack||0)+qty}); } t.set(doc(collection(db,"transactions")),{date,type:"BAD_SFG",source,batchId,modelId:bd.modelId,modelName:bd.modelName,color:bd.color,batchNo:bd.batchNo,qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()}); }); e.target.reset(); document.getElementById("bsfg-date").value=date; await syncAll(false); }, "Update Successful! Bad SFG স্টকে যোগ হয়েছে।");
     });
     document.getElementById("bsfgr-form").addEventListener("submit", async (e) => {
       e.preventDefault(); const date=document.getElementById("bsfgr-date").value, batchId=document.getElementById("bsfgr-batch").value, qty=Number(document.getElementById("bsfgr-qty").value), note=document.getElementById("bsfgr-note").value.trim();
-      await runWithLoader(async () => {
-        await runTransaction(db, async (t) => {
-          const ref=doc(db,"batches",batchId), bd=(await t.get(ref)).data(), badH=(bd.badSfgFromProd||0)+(bd.badSfgFromPack||0)-(bd.badSfgReturnedGood||0);
-          if(qty>badH) throw new Error(`ব্যারিয়ার! In-Hand Bad SFG আছে মাত্র ${badH} Pcs!`);
-          t.update(ref,{badSfgReturnedGood:(bd.badSfgReturnedGood||0)+qty});
-          t.set(doc(collection(db,"transactions")),{date,type:"BAD_SFG_RETURN",batchId,modelId:bd.modelId,modelName:bd.modelName,color:bd.color,batchNo:bd.batchNo,qty,note:note||"Fixed -> Good SFG",userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()});
-        }); e.target.reset(); document.getElementById("bsfgr-date").value=date; await syncAll(false);
-      }, "Update Successful! Good SFG স্টকে রিটার্ন হয়েছে।");
+      await runWithLoader(async () => { await runTransaction(db, async (t) => { const ref=doc(db,"batches",batchId), bd=(await t.get(ref)).data(), badH=(bd.badSfgFromProd||0)+(bd.badSfgFromPack||0)-(bd.badSfgReturnedGood||0); if(qty>badH) throw new Error(`ব্যারিয়ার! In-Hand Bad SFG আছে মাত্র ${badH} Pcs!`); t.update(ref,{badSfgReturnedGood:(bd.badSfgReturnedGood||0)+qty}); t.set(doc(collection(db,"transactions")),{date,type:"BAD_SFG_RETURN",batchId,modelId:bd.modelId,modelName:bd.modelName,color:bd.color,batchNo:bd.batchNo,qty,note:note||"Fixed -> Good SFG",userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()}); }); e.target.reset(); document.getElementById("bsfgr-date").value=date; await syncAll(false); }, "Update Successful! Good SFG স্টকে রিটার্ন হয়েছে।");
     });
     function renderBadSfgReport() {
-      const m = document.getElementById("bsfg-rep-model").value;
-      const list = state.transactions.filter(t => (t.type === "BAD_SFG" || t.type === "BAD_SFG_RETURN") && (!m || t.modelName === m));
+      const m = document.getElementById("bsfg-rep-model").value, list = state.transactions.filter(t => (t.type === "BAD_SFG" || t.type === "BAD_SFG_RETURN") && (!m || t.modelName === m));
       document.getElementById("bsfg-rep-tbody").innerHTML = list.length ? list.map(t => `<tr><td class="p-2.5">${t.date}</td><td class="p-2.5"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${t.type==='BAD_SFG'?'bg-amber-500/20 text-amber-300':'bg-emerald-500/20 text-emerald-300'}">${t.type==='BAD_SFG'?'BAD SFG IN':'FIXED GOOD RET'}</span></td><td class="p-2.5">${t.modelName}</td><td class="p-2.5 font-bold">${t.batchNo}</td><td class="p-2.5">${t.color}</td><td class="p-2.5">${t.source || "BAD SFG"}</td><td class="p-2.5 font-bold">${t.qty}</td><td class="p-2.5"><span class="bg-amber-400/20 border border-amber-400/40 text-amber-200 px-2.5 py-0.5 rounded-full font-semibold">${t.note || "-"}</span></td><td class="p-2.5 text-slate-400">${t.userName || t.userEmail}</td></tr>`).join("") : `<tr><td colspan="9" class="p-4 text-center text-slate-500">কোনো Bad SFG রেকর্ড নেই</td></tr>`;
     }
     window.renderBadSfgReport = renderBadSfgReport;
     window.exportBadSfgExcel = () => { const m = document.getElementById("bsfg-rep-model").value || "All Models"; exportTableWithHeader("bsfg-report-table", `HASAN ERP — BAD SFG REPORT`, `Model: ${m} | Date: ${new Date().toISOString().split("T")[0]}`, `Bad_SFG_Report_${m}.xlsx`); };
 
-    // PRODUCTION RETURN (HARD DUE BARRIER!)
     window.submitProdReturnChecklist = async () => {
       const date=document.getElementById("pr-date").value, batchId=document.getElementById("pr-batch").value, note=document.getElementById("pr-note").value.trim(); if(!batchId) return toast("Model, Batch ও Color সিলেক্ট করুন",false);
       const items=[]; document.querySelectorAll("#pr-list-tbody .chk-row").forEach(tr=>{const cb=tr.querySelector(".row-chk"),qty=Number(tr.querySelector(".row-qty").value||0),rType=tr.querySelector(".row-type").value; if(cb.checked&&qty>0) items.push({bomId:cb.dataset.bomid,qty,returnType:rType});});
@@ -812,22 +777,15 @@
           const prG={...(bd.prodRetGood||{})}, prF={...(bd.prodRetFaulty||{})}, prW={...(bd.prodRetWastage||{})};
           for(const it of items){
             const b=bMap[it.bomId], rcpIt=(bd.recipeItems||[]).find(r=>(findBomItem(r,bd.modelName)?.id||r.bomId)===it.bomId);
-            if(rcpIt){
-              const iss=(bd.dispatchedQty||0)*rcpIt.usageQty, used=((bd.sfgReceivedQty||0)+(bd.badSfgFromProd||0))*rcpIt.usageQty, ret=(prG[it.bomId]||0)+(prF[it.bomId]||0)+(prW[it.bomId]||0), due=Math.max(0,iss-used-ret);
-              if(it.qty > due) throw new Error(`ব্যারিয়ার! ${b.data.name}-এর পাওনা আছে মাত্র ${due} পিস, এর বেশি রিটার্ন দেওয়া যাবে না!`);
-            }
-            if(it.returnType==="GOOD"){b.data.goodStock=(b.data.goodStock||0)+it.qty;prG[it.bomId]=(prG[it.bomId]||0)+it.qty;}
-            if(it.returnType==="FAULTY"){b.data.faultyStock=(b.data.faultyStock||0)+it.qty;prF[it.bomId]=(prF[it.bomId]||0)+it.qty;}
-            if(it.returnType==="WASTAGE"){b.data.wastageQty=(b.data.wastageQty||0)+it.qty;prW[it.bomId]=(prW[it.bomId]||0)+it.qty;}
+            if(rcpIt){ const iss=(bd.dispatchedQty||0)*rcpIt.usageQty, used=((bd.sfgReceivedQty||0)+(bd.badSfgFromProd||0))*rcpIt.usageQty, ret=(prG[it.bomId]||0)+(prF[it.bomId]||0)+(prW[it.bomId]||0), due=Math.max(0,iss-used-ret); if(it.qty > due) throw new Error(`ব্যারিয়ার! ${b.data.name}-এর পাওনা আছে মাত্র ${due} পিস!`); }
+            if(it.returnType==="GOOD"){b.data.goodStock=(b.data.goodStock||0)+it.qty;prG[it.bomId]=(prG[it.bomId]||0)+it.qty;} if(it.returnType==="FAULTY"){b.data.faultyStock=(b.data.faultyStock||0)+it.qty;prF[it.bomId]=(prF[it.bomId]||0)+it.qty;} if(it.returnType==="WASTAGE"){b.data.wastageQty=(b.data.wastageQty||0)+it.qty;prW[it.bomId]=(prW[it.bomId]||0)+it.qty;}
           }
           for(const b of Object.values(bMap)) t.update(b.ref,{goodStock:b.data.goodStock||0,faultyStock:b.data.faultyStock||0,wastageQty:b.data.wastageQty||0});
           t.update(bRef,{prodRetGood:prG,prodRetFaulty:prF,prodRetWastage:prW});
           for(const it of items){ const bom=bMap[it.bomId].data; t.set(doc(collection(db,"transactions")),{date,type:"PROD_RETURN",returnType:it.returnType,batchId,modelId:bd.modelId,modelName:bd.modelName,color:bd.color,batchNo:bd.batchNo,bomId:it.bomId,bomCode:bom.code,bomName:bom.name,qty:it.qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()}); }
-        });
-        document.getElementById("pr-note").value = ""; await syncAll(false);
+        }); document.getElementById("pr-note").value = ""; await syncAll(false);
       }, `Update Successful! ${items.length} টি BOM রিটার্ন সম্পন্ন।`);
     };
-
     window.submitReworkIssueChecklist = async () => {
       const date=document.getElementById("rwi-date").value, batchId=document.getElementById("rwi-batch").value, note=document.getElementById("rwi-note").value.trim(); if(!batchId) return toast("Model, Batch ও Color সিলেক্ট করুন",false);
       const items=[]; document.querySelectorAll("#rwi-list-tbody .chk-row").forEach(tr=>{const cb=tr.querySelector(".row-chk"),q=Number(tr.querySelector(".row-qty").value||0); if(cb.checked&&q>0) items.push({bomId:cb.dataset.bomid,qty:q});});
@@ -840,12 +798,9 @@
           for(const it of items){ const b=bMap[it.bomId]; t.update(b.ref,{goodStock:(b.data.goodStock||0)-it.qty}); rwIss[it.bomId]=(rwIss[it.bomId]||0)+it.qty; }
           t.update(bRef,{reworkIssued:rwIss});
           for(const it of items){ const bom=bMap[it.bomId].data; t.set(doc(collection(db,"transactions")),{date,type:"REWORK_ISSUE",batchId,modelId:bd.modelId,modelName:bd.modelName,color:bd.color,batchNo:bd.batchNo,bomId:it.bomId,bomCode:bom.code,bomName:bom.name,qty:it.qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()}); }
-        });
-        document.getElementById("rwi-note").value = ""; await syncAll(false);
+        }); document.getElementById("rwi-note").value = ""; await syncAll(false);
       }, `Update Successful! ${items.length} টি BOM Rework-এ Issue হয়েছে।`);
     };
-
-    // REWORK RETURN (HARD DUE BARRIER!)
     window.submitReworkReturnChecklist = async () => {
       const date=document.getElementById("rwr-date").value, batchId=document.getElementById("rwr-batch").value, note=document.getElementById("rwr-note").value.trim(); if(!batchId) return toast("Model, Batch ও Color সিলেক্ট করুন",false);
       const items=[]; document.querySelectorAll("#rwr-list-tbody .chk-row").forEach(tr=>{const cb=tr.querySelector(".row-chk"),q=Number(tr.querySelector(".row-qty").value||0),rType=tr.querySelector(".row-type").value; if(cb.checked&&q>0) items.push({bomId:cb.dataset.bomid,qty:q,returnType:rType});});
@@ -858,18 +813,14 @@
           for(const it of items){
             const b=bMap[it.bomId], iss=bd.reworkIssued?.[it.bomId]||0, ret=(rwG[it.bomId]||0)+(rwF[it.bomId]||0)+(rwW[it.bomId]||0), due=Math.max(0,iss-ret);
             if(it.qty > due) throw new Error(`ব্যারিয়ার! Rework-এ ${b.data.name}-এর পাওনা আছে মাত্র ${due} পিস!`);
-            if(it.returnType==="GOOD"){b.data.goodStock=(b.data.goodStock||0)+it.qty;rwG[it.bomId]=(rwG[it.bomId]||0)+it.qty;}
-            if(it.returnType==="FAULTY"){b.data.faultyStock=(b.data.faultyStock||0)+it.qty;rwF[it.bomId]=(rwF[it.bomId]||0)+it.qty;}
-            if(it.returnType==="WASTAGE"){b.data.wastageQty=(b.data.wastageQty||0)+it.qty;rwW[it.bomId]=(rwW[it.bomId]||0)+it.qty;}
+            if(it.returnType==="GOOD"){b.data.goodStock=(b.data.goodStock||0)+it.qty;rwG[it.bomId]=(rwG[it.bomId]||0)+it.qty;} if(it.returnType==="FAULTY"){b.data.faultyStock=(b.data.faultyStock||0)+it.qty;rwF[it.bomId]=(rwF[it.bomId]||0)+it.qty;} if(it.returnType==="WASTAGE"){b.data.wastageQty=(b.data.wastageQty||0)+it.qty;rwW[it.bomId]=(rwW[it.bomId]||0)+it.qty;}
           }
           for(const b of Object.values(bMap)) t.update(b.ref,{goodStock:b.data.goodStock||0,faultyStock:b.data.faultyStock||0,wastageQty:b.data.wastageQty||0});
           t.update(bRef,{reworkRetGood:rwG,reworkRetFaulty:rwF,reworkRetWastage:rwW});
           for(const it of items){ const bom=bMap[it.bomId].data; t.set(doc(collection(db,"transactions")),{date,type:"REWORK_RETURN",returnType:it.returnType,batchId,modelId:bd.modelId,modelName:bd.modelName,color:bd.color,batchNo:bd.batchNo,bomId:it.bomId,bomCode:bom.code,bomName:bom.name,qty:it.qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()}); }
-        });
-        document.getElementById("rwr-note").value = ""; await syncAll(false);
+        }); document.getElementById("rwr-note").value = ""; await syncAll(false);
       }, `Update Successful! ${items.length} টি Rework Return জমা হয়েছে।`);
     };
-
     window.submitServiceChecklist = async () => {
       const date=document.getElementById("srv-date").value, source=document.getElementById("srv-src").value, note=document.getElementById("srv-note").value.trim(), mName=document.getElementById("srv-model").value, bNo=document.getElementById("srv-batchno").value, batchId=document.getElementById("srv-batch").value, bObj=batchId?state.batches.find(x=>x.id===batchId):null;
       const items=[]; document.querySelectorAll("#srv-list-tbody .chk-row").forEach(tr=>{const cb=tr.querySelector(".row-chk"),q=Number(tr.querySelector(".row-qty").value||0); if(cb.checked&&q>0) items.push({bomId:cb.dataset.bomid,qty:q});});
@@ -880,13 +831,48 @@
           for(const it of items){ const ref=doc(db,"bom_items",it.bomId), bom=(await t.get(ref)).data(), avail=source==="faulty"?(bom.faultyStock||0):(bom.goodStock||0); if(avail<it.qty) throw new Error(`${bom.name} (${source}) স্টকে মাত্র ${avail} আছে!`); bMap[it.bomId]={ref,data:bom,qty:it.qty}; }
           for(const b of Object.values(bMap)){
             const upd={serviceSentQty:(b.data.serviceSentQty||0)+b.qty}; if(source==="faulty") upd.faultyStock=(b.data.faultyStock||0)-b.qty; else upd.goodStock=(b.data.goodStock||0)-b.qty;
-            t.update(b.ref,upd);
-            t.set(doc(collection(db,"transactions")),{date,type:"SERVICE_SEND",source,batchId:batchId||"",modelId:bObj?.modelId||"",modelName:bObj?.modelName||mName||"",color:bObj?.color||"",batchNo:bObj?.batchNo||bNo||"",bomId:b.ref.id,bomCode:b.data.code,bomName:b.data.name,qty:b.qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()});
+            t.update(b.ref,upd); t.set(doc(collection(db,"transactions")),{date,type:"SERVICE_SEND",source,batchId:batchId||"",modelId:bObj?.modelId||"",modelName:bObj?.modelName||mName||"",color:bObj?.color||"",batchNo:bObj?.batchNo||bNo||"",bomId:b.ref.id,bomCode:b.data.code,bomName:b.data.name,qty:b.qty,note,userEmail:state.user.email,userName:state.user.name,createdAt:serverTimestamp()});
           }
-        });
-        document.getElementById("srv-note").value = ""; await syncAll(false);
+        }); document.getElementById("srv-note").value = ""; await syncAll(false);
       }, `Update Successful! ${items.length} টি BOM Service-এ পাঠানো হয়েছে।`);
     };
+
+    // TARGET & FAILURE HIGHLIGHT BOARD
+    function renderTargetFailBoard() {
+      const filterM = document.getElementById("dash-tf-model")?.value || "";
+      const uniqMods = [...new Set(state.models.map(m => m.modelName))].filter(m => !filterM || m === filterM);
+      const rows = [];
+      for (const mName of uniqMods) {
+        const colors = [...new Set(state.models.filter(m => m.modelName === mName).flatMap(m => m.colors || []))];
+        for (const col of colors) {
+          const target = getColorTarget(mName, col), cBatches = state.batches.filter(b => b.modelName === mName && b.color === col);
+          const netDisp = cBatches.reduce((a, b) => a + getBatchMaxTotalSfg(b), 0);
+          const goodSfg = cBatches.reduce((a, b) => a + ((b.sfgReceivedQty || 0) + (b.badSfgReturnedGood || 0)), 0);
+          const badEver = cBatches.reduce((a, b) => a + ((b.badSfgFromProd || 0) + (b.badSfgFromPack || 0)), 0);
+          const sfgPct = target > 0 ? Math.min(100, Math.round((goodSfg / target) * 100)) : (netDisp > 0 ? Math.round((goodSfg / netDisp) * 100) : 0);
+          const failPct = netDisp > 0 ? ((badEver / netDisp) * 100).toFixed(1) : "0.0";
+          const targetLeft = target > 0 ? Math.max(0, target - netDisp) : "-";
+
+          const reasonMap = {};
+          state.transactions.filter(t => t.modelName === mName && t.color === col).forEach(t => {
+            if (t.type === "BAD_SFG") { const lbl = `SFG: ${t.note || "Defect"}`; reasonMap[lbl] = (reasonMap[lbl] || 0) + t.qty; }
+            else if ((t.type === "PROD_RETURN" || t.type === "REWORK_RETURN") && (t.returnType === "FAULTY" || t.returnType === "WASTAGE")) { const lbl = `${t.returnType}: ${t.bomName || t.bomCode}`; reasonMap[lbl] = (reasonMap[lbl] || 0) + t.qty; }
+          });
+          const reasonBadges = Object.entries(reasonMap).map(([r, q]) => `<span class="inline-block bg-rose-500/20 border border-rose-500/40 text-rose-200 px-2 py-0.5 rounded-full text-[10px] mr-1 mb-1">${r}: <b>${q}</b></span>`).join("");
+
+          rows.push(`<tr>
+            <td class="p-2.5 font-bold">${mName}</td><td class="p-2.5 font-semibold">${col}</td>
+            <td class="p-2.5 font-bold text-blue-400">${target > 0 ? target : '<span class="text-slate-500">Not Set</span>'}</td>
+            <td class="p-2.5">${netDisp}</td><td class="p-2.5 font-bold ${target>0 && targetLeft===0 ? 'text-red-400' : 'text-amber-300'}">${targetLeft}</td>
+            <td class="p-2.5 text-emerald-400 font-bold">${goodSfg} (${sfgPct}%)</td>
+            <td class="p-2.5"><span class="px-2 py-0.5 rounded font-bold ${Number(failPct) > 0 ? 'bg-red-500/20 text-red-400' : 'bg-emerald-500/15 text-emerald-400'}">${badEver} (${failPct}%)</span></td>
+            <td class="p-2.5 whitespace-normal min-w-[240px]">${reasonBadges || '<span class="text-emerald-400 text-[11px]">No Failures</span>'}</td>
+          </tr>`);
+        }
+      }
+      document.getElementById("dash-target-fail-tbody").innerHTML = rows.length ? rows.join("") : `<tr><td colspan="8" class="p-4 text-center text-slate-500">কোনো মডেল/কালার নেই</td></tr>`;
+    }
+    window.renderTargetFailBoard = renderTargetFailBoard;
 
     function renderDashboard() {
       const sum = fn => state.bomItems.reduce((a,b)=>a+fn(b),0);
@@ -921,22 +907,12 @@
       document.getElementById("dash-recent-tbody").innerHTML = state.transactions.slice(0,8).map(t=>`<tr><td class="py-2">${t.date}</td><td><span class="bg-slate-800 px-1.5 py-0.5 rounded text-[10px]">${t.type}</span></td><td class="font-bold">${t.qty}</td></tr>`).join("");
     }
 
-    function onSfgStockModelChange() {
-      const m = document.getElementById("sfgs-model").value, bNos = [...new Set(state.batches.filter(b => !m || b.modelName === m).map(b => b.batchNo))];
-      document.getElementById("sfgs-batch").innerHTML = '<option value="">All Batches</option>' + bNos.map(n => `<option value="${n}">${n}</option>`).join("");
-      renderSfgStockSheet();
-    }
+    function onSfgStockModelChange() { const m = document.getElementById("sfgs-model").value, bNos = [...new Set(state.batches.filter(b => !m || b.modelName === m).map(b => b.batchNo))]; document.getElementById("sfgs-batch").innerHTML = '<option value="">All Batches</option>' + bNos.map(n => `<option value="${n}">${n}</option>`).join(""); renderSfgStockSheet(); }
     window.onSfgStockModelChange = onSfgStockModelChange;
     function renderSfgStockSheet() {
-      const m = document.getElementById("sfgs-model").value, bNo = document.getElementById("sfgs-batch").value;
-      const list = state.batches.filter(b => (!m || b.modelName === m) && (!bNo || b.batchNo === bNo));
+      const m = document.getElementById("sfgs-model").value, bNo = document.getElementById("sfgs-batch").value, list = state.batches.filter(b => (!m || b.modelName === m) && (!bNo || b.batchNo === bNo));
       let totH = 0, totB = 0, totP = 0; const colMap = {};
-      list.forEach(b => {
-        const gHand = (b.sfgReceivedQty||0)+(b.badSfgReturnedGood||0)-(b.packingSentQty||0), badH = (b.badSfgFromProd||0)+(b.badSfgFromPack||0)-(b.badSfgReturnedGood||0), netP = (b.packingSentQty||0)-(b.badSfgFromPack||0);
-        totH += gHand; totB += badH; totP += netP;
-        const k = `${b.modelName}__${b.color}`; if (!colMap[k]) colMap[k] = { model: b.modelName, color: b.color, hand: 0, bad: 0, pack: 0 };
-        colMap[k].hand += gHand; colMap[k].bad += badH; colMap[k].pack += netP;
-      });
+      list.forEach(b => { const gHand = (b.sfgReceivedQty||0)+(b.badSfgReturnedGood||0)-(b.packingSentQty||0), badH = (b.badSfgFromProd||0)+(b.badSfgFromPack||0)-(b.badSfgReturnedGood||0), netP = (b.packingSentQty||0)-(b.badSfgFromPack||0); totH += gHand; totB += badH; totP += netP; const k = `${b.modelName}__${b.color}`; if (!colMap[k]) colMap[k] = { model: b.modelName, color: b.color, hand: 0, bad: 0, pack: 0 }; colMap[k].hand += gHand; colMap[k].bad += badH; colMap[k].pack += netP; });
       document.getElementById("sfgs-total-hand").textContent = totH; document.getElementById("sfgs-total-bad").textContent = totB; document.getElementById("sfgs-total-pack").textContent = totP;
       document.getElementById("sfgs-color-tbody").innerHTML = Object.values(colMap).length ? Object.values(colMap).map(c => `<tr><td class="p-2.5">${c.model}</td><td class="p-2.5 font-semibold">${c.color}</td><td class="p-2.5 font-black text-emerald-400">${c.hand}</td><td class="p-2.5 font-bold text-amber-400">${c.bad}</td><td class="p-2.5">${c.pack}</td></tr>`).join("") : `<tr><td colspan="5" class="p-3 text-center text-slate-500">কোনো SFG স্টক নেই</td></tr>`;
       document.getElementById("sfgs-detail-tbody").innerHTML = list.map(b => `<tr><td class="p-2.5">${b.modelName}</td><td class="p-2.5 font-bold">${b.batchNo}</td><td class="p-2.5">${b.color}</td><td class="p-2.5">${b.dispatchedQty}</td><td class="p-2.5">${b.sfgReceivedQty}</td><td class="p-2.5">${(b.packingSentQty||0)-(b.badSfgFromPack||0)}</td><td class="p-2.5 font-bold text-amber-400">${(b.badSfgFromProd||0)+(b.badSfgFromPack||0)-(b.badSfgReturnedGood||0)}</td><td class="p-2.5 font-bold text-emerald-400">${(b.sfgReceivedQty||0)+(b.badSfgReturnedGood||0)-(b.packingSentQty||0)}</td></tr>`).join("");
